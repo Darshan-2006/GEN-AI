@@ -1,0 +1,64 @@
+Chunking 
+
+what is chunking ?
+it converts or splits the document into small parts (Chunks)
+
+Why it is required and can we take the entire context?
+no, if we take entire context(document), during retrivel we wont be getting relevent chunks.
+
+Chunking Helps to retrive the correct chunks
+
+Chunking techniques:
+
+1) Fixed size chunking
+2) Chunk overlap or sliding window 
+3) Sentence based chunking
+4) paragraph based chunking
+5) Recursive chunking 
+6) Semantic chunking 
+7) Document structured Chunking
+8) Agent - LLM based chunking 
+
+
+1) Fixed Size Chunking 
+
+context = Stemming is a NLP Technique that reduces the words to its root form by removing prefix and suffixes.
+
+chunk_size = 20
+
+chunk 1 => Stemming is a NLP Te
+chunk 2 => chnique that reduces
+chunk 3 =>  the words to its roo
+chunk 4 => t form by removing p
+chunk 5 => refix and suffixes.
+
+drawbacks in fixed size chunking 
+1) breaks the words
+2) no relation between chunks
+
+
+2) sliding window (chunk overlap) chunking 
+
+
+chunk_size = 100
+overlap = it should be 20 - 25% of the chunk_size
+
+if chunk_size = 100, overlap should be 20-25% 
+
+
+context = 
+it converts or splits the document into small parts (Chunks)
+
+Why it is required and can we take the entire context?
+no, if we take entire context(document), during retrivel we wont be getting relevent chunks.
+
+
+chunk_size = 50
+chunk_overlap = 10
+
+
+#3) Sentence based chunking
+#4) paragraph based chunking
+Content = Text chunking is the process of breaking large documents into smaller, manageable pieces. It helps search systems and AI models find relevant information quickly without getting overwhelmed by too much text at once. By keeping each piece focused on a single idea, retrieval becomes much more accurate.
+
+Different chunking strategies work best for different types of content. Sentence-based chunking preserves exact grammatical thoughts, making it ideal for precise question answering. Paragraph-based chunking keeps broader topics together, which works well for structured articles and guides.

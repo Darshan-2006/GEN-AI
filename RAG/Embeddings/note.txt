@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ## RAG (RETRIEVAL AUGMENTED GENERATION)
 
 ✅😍🔴❌👎🏻👍🏻🥲😀🐉❤️🎌🏯🏯
@@ -16,4 +17,24 @@ Chatbots + MCP(Model Context Protocol)
 
 www.google.com
 
+=======
+## RAG (RETRIEVAL AUGMENTED GENERATION)
+
+✅😍🔴❌👎🏻👍🏻🥲😀🐉❤️🎌🏯🏯
+
+### what is RAG?
+
+RAG (RETRIEVAL AUGMENTED GENERATION) is a technique that retrieves the relevent information from external source and used to generate information accurate, context based by using LLM.
+
+### Where it is used?
+
+Chatbots
+
+Chatbots + Agents
+
+Chatbots + MCP(Model Context Protocol)
+
+www.google.com
+
+>>>>>>> 8eac816d55407c438b7b031dd21ff1a6298d050c
 <html> this is html</html>

@@ -1,0 +1,3063 @@
+<!DOCTYPE html>
+<!-- saved from url=(0054)https://santhoshkumaroff.github.io/PromptEngineering_/ -->
+<html lang="en" data-be-installed="true" data-qb-installed="true"><style id="liner-pretendard-font">@font-face{font-family:'Pretendard Variable';font-style:normal;font-weight:45 920;font-display:swap;src:url('chrome-extension://bmhcbmnbenmcecpmpepghooflbehcack/fonts/PretendardVariable.woff2') format('woff2-variations'),url('chrome-extension://bmhcbmnbenmcecpmpepghooflbehcack/fonts/PretendardVariable.woff2') format('woff2');}</style><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prompt Engineering Notes for Freshers</title>
+<link href="./Prompt Engineering Notes for Freshers_files/css2" rel="stylesheet">
+<link rel="stylesheet" href="./Prompt Engineering Notes for Freshers_files/all.min.css">
+<style>
+  :root {
+    --bg: #070b14;
+    --bg2: #0d1525;
+    --bg3: #111c30;
+    --glass: rgba(255,255,255,0.04);
+    --glass-border: rgba(255,255,255,0.08);
+    --neon-cyan: #00f5ff;
+    --neon-purple: #b44fff;
+    --neon-green: #00ff88;
+    --neon-orange: #ff6b35;
+    --neon-pink: #ff2d78;
+    --text: #e8edf5;
+    --text-muted: #6b7a99;
+    --text-dim: #3a4560;
+    --card-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    --font-display: 'Syne', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+    --font-body: 'DM Sans', sans-serif;
+    --nav-w: 260px;
+    --accent1: #00f5ff;
+    --accent2: #b44fff;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── CANVAS PARTICLES ── */
+  #particles-canvas {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.35;
+  }
+
+  /* ── NAV SIDEBAR ── */
+  #sidebar {
+    position: fixed; top: 0; left: 0;
+    width: var(--nav-w);
+    height: 100vh;
+    background: rgba(7,11,20,0.92);
+    backdrop-filter: blur(20px);
+    border-right: 1px solid var(--glass-border);
+    z-index: 100;
+    display: flex; flex-direction: column;
+    padding: 28px 0 20px;
+    overflow-y: auto;
+    transition: transform .3s ease;
+  }
+  #sidebar::-webkit-scrollbar { width: 4px; }
+  #sidebar::-webkit-scrollbar-thumb { background: var(--text-dim); border-radius: 2px; }
+
+  .nav-logo {
+    padding: 0 24px 24px;
+    border-bottom: 1px solid var(--glass-border);
+    margin-bottom: 16px;
+  }
+  .nav-logo span {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 15px;
+    background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    letter-spacing: .5px;
+    line-height: 1.3;
+    display: block;
+  }
+  .nav-logo small {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    margin-top: 4px;
+    display: block;
+  }
+
+  .nav-section-label {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    padding: 8px 24px 4px;
+  }
+
+  .nav-link {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 24px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-family: var(--font-body);
+    font-weight: 400;
+    border-left: 2px solid transparent;
+    transition: all .2s;
+    cursor: pointer;
+  }
+  .nav-link i { font-size: 12px; width: 16px; text-align: center; opacity: .7; }
+  .nav-link:hover { color: var(--text); background: var(--glass); }
+  .nav-link.active {
+    color: var(--neon-cyan);
+    border-left-color: var(--neon-cyan);
+    background: rgba(0,245,255,0.06);
+    font-weight: 500;
+  }
+  .nav-link.active i { opacity: 1; }
+
+  /* ── HAMBURGER ── */
+  #hamburger {
+    display: none;
+    position: fixed; top: 16px; left: 16px;
+    z-index: 200;
+    background: var(--bg2);
+    border: 1px solid var(--glass-border);
+    color: var(--text);
+    width: 40px; height: 40px;
+    border-radius: 8px;
+    cursor: pointer; font-size: 16px;
+    align-items: center; justify-content: center;
+  }
+  #overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,.5); z-index: 99;
+  }
+
+  /* ── MAIN CONTENT ── */
+  #main {
+    margin-left: var(--nav-w);
+    position: relative; z-index: 1;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    padding: 80px 60px;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,245,255,.08) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 50% at 80% 80%, rgba(180,79,255,.07) 0%, transparent 60%),
+                var(--bg);
+  }
+
+  .hero-shapes {
+    position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+  }
+  .shape {
+    position: absolute; border-radius: 50%;
+    filter: blur(70px); opacity: .12;
+    animation: float 8s ease-in-out infinite;
+  }
+  .shape-1 { width: 400px; height: 400px; background: var(--neon-cyan); top: -100px; right: 5%; animation-delay: 0s; }
+  .shape-2 { width: 300px; height: 300px; background: var(--neon-purple); bottom: 10%; left: 10%; animation-delay: -3s; }
+  .shape-3 { width: 200px; height: 200px; background: var(--neon-green); top: 40%; left: 40%; animation-delay: -5s; }
+  @keyframes float {
+    0%,100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-30px) scale(1.05); }
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 800px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,245,255,.08);
+    border: 1px solid rgba(0,245,255,.2);
+    padding: 6px 16px; border-radius: 100px;
+    font-family: var(--font-mono); font-size: 12px;
+    color: var(--neon-cyan); margin-bottom: 28px;
+    animation: fadeDown .8s ease both;
+  }
+  .hero-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--neon-cyan); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:.3;} }
+  @keyframes fadeDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:none} }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(36px,5vw,72px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    animation: fadeUp .9s .1s ease both;
+  }
+  .hero-title .line1 { display: block; color: var(--text); }
+  .hero-title .grad {
+    background: linear-gradient(100deg, var(--neon-cyan) 0%, var(--neon-purple) 50%, var(--neon-pink) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    margin-top: 20px; font-size: 17px; color: var(--text-muted);
+    max-width: 540px; line-height: 1.7; font-weight: 300;
+    animation: fadeUp .9s .2s ease both;
+  }
+  .hero-cta {
+    margin-top: 40px; display: flex; gap: 16px; flex-wrap: wrap;
+    animation: fadeUp .9s .3s ease both;
+  }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:none} }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+    color: var(--bg); font-family: var(--font-display); font-weight: 700;
+    font-size: 14px; padding: 13px 28px; border-radius: 10px;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: all .3s; box-shadow: 0 0 30px rgba(0,245,255,.2);
+    letter-spacing: .3px;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 50px rgba(0,245,255,.35); }
+
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent; color: var(--text-muted);
+    font-family: var(--font-body); font-size: 14px; padding: 13px 28px;
+    border: 1px solid var(--glass-border); border-radius: 10px;
+    text-decoration: none; cursor: pointer; transition: all .3s;
+  }
+  .btn-ghost:hover { color: var(--text); border-color: rgba(255,255,255,.2); background: var(--glass); }
+
+  .hero-stats {
+    margin-top: 60px; display: flex; gap: 40px; flex-wrap: wrap;
+    animation: fadeUp .9s .4s ease both;
+  }
+  .stat { text-align: left; }
+  .stat-num { font-family: var(--font-mono); font-size: 28px; font-weight: 700; color: var(--neon-cyan); }
+  .stat-label { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 80px 60px; position: relative; }
+  section:nth-child(even) { background: rgba(13,21,37,.5); }
+
+  .section-header { margin-bottom: 48px; }
+  .section-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 11px;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--neon-cyan); margin-bottom: 12px; opacity: .8;
+  }
+  .section-tag::before { content:''; width:20px; height:1px; background:currentColor; }
+  .section-title {
+    font-family: var(--font-display); font-size: clamp(26px,3.5vw,44px);
+    font-weight: 800; line-height: 1.1; letter-spacing: -.5px;
+  }
+  .section-sub { margin-top: 12px; color: var(--text-muted); font-size: 15px; max-width: 600px; line-height: 1.7; }
+
+  /* ── GLASS CARD ── */
+  .glass-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 28px;
+    backdrop-filter: blur(10px);
+    transition: all .3s;
+    position: relative; overflow: hidden;
+  }
+  .glass-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,.04) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .glass-card:hover {
+    border-color: rgba(0,245,255,.2);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,.3), 0 0 30px rgba(0,245,255,.06);
+  }
+
+  /* ── SECTION 1: WHAT IS PE ── */
+  .what-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .info-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px; padding: 24px;
+    transition: all .3s;
+  }
+  .info-card:hover { border-color: rgba(0,245,255,.18); transform: translateY(-3px); }
+  .info-card-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; margin-bottom: 16px;
+  }
+  .ic-cyan { background: rgba(0,245,255,.1); color: var(--neon-cyan); }
+  .ic-purple { background: rgba(180,79,255,.1); color: var(--neon-purple); }
+  .ic-green { background: rgba(0,255,136,.1); color: var(--neon-green); }
+  .ic-orange { background: rgba(255,107,53,.1); color: var(--neon-orange); }
+  .info-card h3 { font-family: var(--font-display); font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .info-card p { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+
+  .example-prompt {
+    background: #0a1020;
+    border: 1px solid var(--glass-border);
+    border-radius: 14px; overflow: hidden;
+    margin-top: 32px;
+  }
+  .prompt-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 16px;
+    background: rgba(255,255,255,.03);
+    border-bottom: 1px solid var(--glass-border);
+    font-family: var(--font-mono); font-size: 12px; color: var(--text-muted);
+  }
+  .prompt-dots { display: flex; gap: 6px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-r { background: #ff5f57; }
+  .dot-y { background: #febc2e; }
+  .dot-g { background: #28c840; }
+  .prompt-body { padding: 20px; }
+  .prompt-label {
+    font-family: var(--font-mono); font-size: 11px;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    margin-bottom: 8px; opacity: .5;
+  }
+  .prompt-text {
+    font-family: var(--font-mono); font-size: 13.5px;
+    color: var(--neon-cyan); line-height: 1.6;
+    white-space: pre-wrap;
+  }
+  .prompt-divider { height: 1px; background: var(--glass-border); margin: 16px 0; }
+  .output-text { font-family: var(--font-mono); font-size: 13px; color: var(--neon-green); line-height: 1.6; }
+
+  /* ── SECTION 2: TYPES ── */
+  .types-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+    gap: 28px;
+  }
+  .type-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all .3s;
+    position: relative;
+  }
+  .type-card:hover { transform: translateY(-5px); box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+  .type-card::after {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent-grad);
+  }
+  .type-card-head {
+    padding: 24px 28px 20px;
+    border-bottom: 1px solid var(--glass-border);
+    display: flex; align-items: flex-start; gap: 16px;
+  }
+  .type-num {
+    font-family: var(--font-mono); font-size: 11px;
+    background: var(--glass); border: 1px solid var(--glass-border);
+    color: var(--text-muted); padding: 3px 9px; border-radius: 6px;
+    flex-shrink: 0; margin-top: 3px;
+  }
+  .type-title {
+    font-family: var(--font-display); font-size: 20px;
+    font-weight: 800; line-height: 1;
+  }
+  .type-subtitle { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+  .type-body { padding: 24px 28px; display: flex; flex-direction: column; gap: 20px; }
+
+  .type-section-label {
+    font-family: var(--font-mono); font-size: 10px;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--text-dim); margin-bottom: 6px;
+  }
+  .type-text { font-size: 14px; color: var(--text-muted); line-height: 1.75; }
+
+  .code-block {
+    background: #050c1a;
+    border: 1px solid rgba(0,245,255,.12);
+    border-radius: 10px; overflow: hidden;
+  }
+  .code-block-top {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 14px;
+    background: rgba(0,245,255,.04);
+    border-bottom: 1px solid rgba(0,245,255,.08);
+  }
+  .code-lang { font-family: var(--font-mono); font-size: 10px; color: var(--neon-cyan); letter-spacing: 1px; }
+  .copy-btn {
+    background: none; border: 1px solid var(--glass-border);
+    color: var(--text-muted); font-size: 11px; font-family: var(--font-mono);
+    padding: 3px 10px; border-radius: 5px; cursor: pointer;
+    transition: all .2s; display: flex; align-items: center; gap: 5px;
+  }
+  .copy-btn:hover { border-color: var(--neon-cyan); color: var(--neon-cyan); }
+  .code-content {
+    padding: 16px; font-family: var(--font-mono);
+    font-size: 13px; line-height: 1.7; color: #a8d8ff;
+    white-space: pre-wrap; word-break: break-word;
+  }
+  .code-content .kw { color: var(--neon-purple); }
+  .code-content .str { color: var(--neon-cyan); }
+  .code-content .cm { color: var(--text-dim); }
+
+  .use-cases {
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .use-case-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 13.5px; color: var(--text-muted); line-height: 1.5;
+  }
+  .use-case-item::before {
+    content: '▸'; color: var(--neon-cyan); flex-shrink: 0; font-size: 11px; margin-top: 2px;
+  }
+
+  /* type card color accents */
+  .tc-1 { --accent-grad: linear-gradient(90deg,#00f5ff,#00bfff); }
+  .tc-2 { --accent-grad: linear-gradient(90deg,#b44fff,#7c3aed); }
+  .tc-3 { --accent-grad: linear-gradient(90deg,#00ff88,#00cc6a); }
+  .tc-4 { --accent-grad: linear-gradient(90deg,#ff6b35,#f59e0b); }
+  .tc-5 { --accent-grad: linear-gradient(90deg,#ff2d78,#f43f5e); }
+  .tc-6 { --accent-grad: linear-gradient(90deg,#00f5ff,#b44fff); }
+  .tc-7 { --accent-grad: linear-gradient(90deg,#a3e635,#4ade80); }
+  .tc-8 { --accent-grad: linear-gradient(90deg,#fb923c,#f97316); }
+
+  /* ── SECTION 3: BEST PRACTICES ── */
+  .bp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap: 20px; }
+  .bp-card {
+    background: var(--glass); border: 1px solid var(--glass-border);
+    border-radius: 14px; padding: 22px;
+    display: flex; gap: 16px; align-items: flex-start;
+    transition: all .3s;
+  }
+  .bp-card:hover { border-color: rgba(0,255,136,.2); transform: translateY(-3px); box-shadow: 0 0 20px rgba(0,255,136,.05); }
+  .bp-icon {
+    width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 16px;
+    background: rgba(0,255,136,.08); color: var(--neon-green);
+  }
+  .bp-card h3 { font-family: var(--font-display); font-size: 15px; font-weight: 700; margin-bottom: 5px; }
+  .bp-card p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+  .bp-check { color: var(--neon-green); font-size: 12px; margin-top: 10px; display: flex; align-items: center; gap: 6px; font-family: var(--font-mono); }
+
+  /* ── SECTION 4: MISTAKES ── */
+  .mistake-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr)); gap: 20px; }
+  .mistake-card {
+    background: rgba(255,45,120,.04); border: 1px solid rgba(255,45,120,.12);
+    border-radius: 14px; padding: 22px;
+    transition: all .3s; position: relative; overflow: hidden;
+  }
+  .mistake-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--neon-pink), transparent);
+  }
+  .mistake-card:hover { border-color: rgba(255,45,120,.3); transform: translateY(-3px); box-shadow: 0 0 25px rgba(255,45,120,.08); }
+  .mistake-icon { font-size: 22px; margin-bottom: 12px; }
+  .mistake-card h3 { font-family: var(--font-display); font-size: 15px; font-weight: 700; color: #ff7bad; margin-bottom: 6px; }
+  .mistake-card p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+  .mistake-example {
+    margin-top: 12px; background: rgba(0,0,0,.3);
+    border: 1px solid rgba(255,45,120,.08);
+    border-radius: 8px; padding: 10px 12px;
+    font-family: var(--font-mono); font-size: 12px; color: #ff9ab7; line-height: 1.5;
+  }
+  .mistake-example-label { font-size: 10px; color: var(--neon-pink); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+
+  /* ── SECTION 5: WORKFLOW ── */
+  .workflow-wrap {
+    display: flex; align-items: center; gap: 0; flex-wrap: nowrap;
+    overflow-x: auto; padding-bottom: 10px;
+  }
+  .workflow-wrap::-webkit-scrollbar { height: 4px; }
+  .workflow-wrap::-webkit-scrollbar-thumb { background: var(--text-dim); border-radius: 2px; }
+  .wf-step {
+    flex-shrink: 0;
+    background: var(--glass); border: 1px solid var(--glass-border);
+    border-radius: 16px; padding: 24px 28px;
+    min-width: 170px; text-align: center;
+    transition: all .3s; position: relative;
+    animation: wfReveal .6s ease both;
+  }
+  @keyframes wfReveal { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:none} }
+  .wf-step:hover { transform: translateY(-5px); }
+  .wf-num {
+    font-family: var(--font-mono); font-size: 11px; color: var(--text-dim);
+    margin-bottom: 10px;
+  }
+  .wf-icon {
+    width: 52px; height: 52px; border-radius: 14px; margin: 0 auto 14px;
+    display: flex; align-items: center; justify-content: center; font-size: 22px;
+  }
+  .wf-title {
+    font-family: var(--font-display); font-size: 14px; font-weight: 700;
+  }
+  .wf-desc { font-size: 12px; color: var(--text-muted); margin-top: 6px; line-height: 1.5; }
+
+  .wf-arrow {
+    flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    width: 40px; color: var(--text-dim); font-size: 18px;
+    animation: arrowPulse 2s ease-in-out infinite;
+  }
+  @keyframes arrowPulse { 0%,100%{opacity:.3;transform:translateX(0)} 50%{opacity:1;transform:translateX(4px)} }
+
+  .wf1 { --wf-col: var(--neon-cyan); }
+  .wf2 { --wf-col: var(--neon-purple); }
+  .wf3 { --wf-col: var(--neon-orange); }
+  .wf4 { --wf-col: var(--neon-green); }
+  .wf5 { --wf-col: var(--neon-pink); }
+  .wf-step { border-color: rgba(var(--wf-rgb),0.15); }
+  .wf1 .wf-icon { background: rgba(0,245,255,.1); color: var(--neon-cyan); }
+  .wf2 .wf-icon { background: rgba(180,79,255,.1); color: var(--neon-purple); }
+  .wf3 .wf-icon { background: rgba(255,107,53,.1); color: var(--neon-orange); }
+  .wf4 .wf-icon { background: rgba(0,255,136,.1); color: var(--neon-green); }
+  .wf5 .wf-icon { background: rgba(255,45,120,.1); color: var(--neon-pink); }
+  .wf1:hover { border-color: rgba(0,245,255,.3); box-shadow: 0 0 25px rgba(0,245,255,.08); }
+  .wf2:hover { border-color: rgba(180,79,255,.3); box-shadow: 0 0 25px rgba(180,79,255,.08); }
+  .wf3:hover { border-color: rgba(255,107,53,.3); box-shadow: 0 0 25px rgba(255,107,53,.08); }
+  .wf4:hover { border-color: rgba(0,255,136,.3); box-shadow: 0 0 25px rgba(0,255,136,.08); }
+  .wf5:hover { border-color: rgba(255,45,120,.3); box-shadow: 0 0 25px rgba(255,45,120,.08); }
+
+  /* ── SECTION 6: GOLDEN TEMPLATE ── */
+  .golden-wrap {
+    max-width: 800px; margin: 0 auto;
+    background: linear-gradient(135deg, rgba(0,245,255,.04), rgba(180,79,255,.04));
+    border: 1px solid rgba(0,245,255,.15);
+    border-radius: 20px; overflow: hidden;
+  }
+  .golden-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 24px; background: rgba(0,245,255,.05);
+    border-bottom: 1px solid rgba(0,245,255,.1);
+  }
+  .golden-title { font-family: var(--font-mono); font-size: 13px; color: var(--neon-cyan); display: flex; align-items: center; gap: 8px; }
+  .golden-body { padding: 28px 32px; }
+  .template-row {
+    display: grid; grid-template-columns: 160px 1fr;
+    gap: 12px; align-items: start; margin-bottom: 16px;
+    padding-bottom: 16px; border-bottom: 1px solid var(--glass-border);
+  }
+  .template-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .template-key {
+    font-family: var(--font-mono); font-size: 12px;
+    color: var(--neon-cyan); display: flex; align-items: center; gap: 6px;
+  }
+  .template-key::before { content: '['; opacity: .4; }
+  .template-key::after { content: ']'; opacity: .4; }
+  .template-val { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+  .template-val em { color: var(--neon-purple); font-style: normal; font-family: var(--font-mono); font-size: 12px; }
+
+  .copy-template-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+    color: var(--bg); font-family: var(--font-mono); font-size: 13px;
+    font-weight: 700; padding: 10px 22px; border-radius: 8px;
+    border: none; cursor: pointer; transition: all .3s;
+    box-shadow: 0 0 20px rgba(0,245,255,.2);
+    margin-top: 24px;
+  }
+  .copy-template-btn:hover { transform: translateY(-2px); box-shadow: 0 0 35px rgba(0,245,255,.3); }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center; padding: 60px;
+    border-top: 1px solid var(--glass-border);
+    background: var(--bg);
+  }
+  .footer-logo {
+    font-family: var(--font-display); font-size: 22px; font-weight: 800;
+    background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 12px;
+  }
+  .footer-tag { color: var(--text-muted); font-size: 14px; margin-bottom: 24px; }
+  .footer-line { color: var(--text-dim); font-size: 12px; font-family: var(--font-mono); }
+  .footer-line span { color: var(--neon-pink); }
+
+  /* ── SEPARATORS ── */
+  .sep {
+    height: 1px; width: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0,245,255,.15), rgba(180,79,255,.1), transparent);
+    margin: 0;
+  }
+
+  /* ── REVEAL ANIMATIONS ── */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+  .reveal-delay-1 { transition-delay: .1s; }
+  .reveal-delay-2 { transition-delay: .2s; }
+  .reveal-delay-3 { transition-delay: .3s; }
+  .reveal-delay-4 { transition-delay: .4s; }
+
+  /* ── TOAST ── */
+  #toast {
+    position: fixed; bottom: 24px; right: 24px;
+    background: rgba(0,255,136,.1); border: 1px solid rgba(0,255,136,.3);
+    color: var(--neon-green); font-family: var(--font-mono); font-size: 13px;
+    padding: 10px 20px; border-radius: 8px; z-index: 1000;
+    opacity: 0; transform: translateY(10px); pointer-events: none;
+    transition: all .3s;
+  }
+  #toast.show { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width: 960px) {
+    #sidebar { transform: translateX(-100%); }
+    #sidebar.open { transform: translateX(0); }
+    #main { margin-left: 0; }
+    #hamburger { display: flex; }
+    #overlay.show { display: block; }
+    .what-grid { grid-template-columns: 1fr; }
+    .types-grid { grid-template-columns: 1fr; }
+    section { padding: 60px 24px; }
+    #hero { padding: 80px 24px 60px; }
+  }
+  @media(max-width: 640px) {
+    .hero-stats { gap: 24px; }
+    .workflow-wrap { gap: 0; }
+    .template-row { grid-template-columns: 1fr; gap: 4px; }
+  }
+
+  /* Progress bar */
+  #progress { position: fixed; top: 0; left: 0; height: 2px; width: 0%; background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple)); z-index: 999; transition: width .1s linear; }
+
+  /* ── SCENARIO TABS ── */
+  .scenario-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 32px; }
+  .stab {
+    padding: 8px 18px; border-radius: 100px; font-size: 13px; font-family: var(--font-mono);
+    border: 1px solid var(--glass-border); background: var(--glass); color: var(--text-muted);
+    cursor: pointer; transition: all .25s;
+  }
+  .stab:hover { border-color: rgba(0,245,255,.3); color: var(--text); }
+  .stab.active { background: rgba(0,245,255,.1); border-color: rgba(0,245,255,.4); color: var(--neon-cyan); }
+
+  .scenario-panel { display: none; }
+  .scenario-panel.active { display: block; }
+
+  .scenario-card {
+    background: var(--glass); border: 1px solid var(--glass-border);
+    border-radius: 18px; overflow: hidden; margin-bottom: 20px;
+    transition: all .3s;
+  }
+  .scenario-card:hover { border-color: rgba(0,245,255,.18); transform: translateY(-3px); }
+  .sc-head {
+    padding: 18px 24px; display: flex; align-items: center; gap: 14px;
+    background: rgba(255,255,255,.02); border-bottom: 1px solid var(--glass-border);
+    cursor: pointer; user-select: none;
+  }
+  .sc-num {
+    width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+    background: rgba(0,245,255,.1); color: var(--neon-cyan);
+  }
+  .sc-title { font-family: var(--font-display); font-size: 15px; font-weight: 700; flex: 1; }
+  .sc-industry {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 1px;
+    padding: 3px 10px; border-radius: 100px; border: 1px solid var(--glass-border);
+    color: var(--text-muted);
+  }
+  .sc-arrow { color: var(--text-dim); font-size: 12px; transition: transform .3s; }
+  .scenario-card.open .sc-arrow { transform: rotate(90deg); }
+
+  .sc-body {
+    display: none; padding: 22px 24px;
+  }
+  .scenario-card.open .sc-body { display: block; }
+
+  .sc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .sc-box {
+    background: rgba(0,0,0,.25); border: 1px solid var(--glass-border);
+    border-radius: 10px; padding: 14px;
+  }
+  .sc-box-label {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--text-dim); margin-bottom: 6px;
+  }
+  .sc-box-text { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+  .sc-prompt {
+    background: #050c1a; border: 1px solid rgba(0,245,255,.12);
+    border-radius: 10px; padding: 16px; margin: 14px 0;
+    font-family: var(--font-mono); font-size: 13px; color: #a8d8ff; line-height: 1.7;
+    white-space: pre-wrap; word-break: break-word;
+  }
+  .sc-output {
+    background: rgba(0,255,136,.04); border: 1px solid rgba(0,255,136,.1);
+    border-radius: 10px; padding: 16px;
+    font-family: var(--font-mono); font-size: 13px; color: #7dffb8; line-height: 1.7;
+  }
+  .sc-tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .sc-tag {
+    font-size: 11px; font-family: var(--font-mono);
+    padding: 3px 10px; border-radius: 6px; border: 1px solid var(--glass-border);
+    color: var(--text-muted); background: var(--glass);
+  }
+  .sc-tag.type-tag { border-color: rgba(0,245,255,.2); color: var(--neon-cyan); background: rgba(0,245,255,.05); }
+
+  @media(max-width:640px) { .sc-grid { grid-template-columns: 1fr; } }
+
+  /* ── PROJECT USAGE SECTION ── */
+  .pu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px,1fr)); gap: 22px; }
+  .pu-card {
+    background: var(--glass); border: 1px solid var(--glass-border);
+    border-radius: 18px; padding: 24px; transition: all .3s; position: relative; overflow: hidden;
+  }
+  .pu-card::after {
+    content: ''; position: absolute; top: 0; right: 0;
+    width: 60px; height: 60px;
+    background: radial-gradient(circle at top right, var(--pu-col) 0%, transparent 70%);
+    opacity: .15; pointer-events: none;
+  }
+  .pu-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(0,0,0,.3); }
+
+  .pu-icon-row { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .pu-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center; font-size: 20px;
+    background: rgba(var(--pu-rgb),.1); color: var(--pu-col); flex-shrink: 0;
+  }
+  .pu-card h3 { font-family: var(--font-display); font-size: 16px; font-weight: 700; }
+  .pu-card .pu-domain { font-size: 11px; color: var(--text-dim); font-family: var(--font-mono); margin-top: 2px; }
+  .pu-desc { font-size: 13.5px; color: var(--text-muted); line-height: 1.7; margin-bottom: 16px; }
+  .pu-techniques { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .pu-tech {
+    font-size: 11px; font-family: var(--font-mono); padding: 3px 9px;
+    border-radius: 6px; border: 1px solid rgba(0,245,255,.15);
+    color: var(--neon-cyan); background: rgba(0,245,255,.05);
+  }
+  .pu-examples { display: flex; flex-direction: column; gap: 8px; }
+  .pu-example {
+    display: flex; gap: 10px; align-items: flex-start;
+    font-size: 13px; color: var(--text-muted); line-height: 1.5;
+  }
+  .pu-example::before { content: '→'; color: var(--pu-col); flex-shrink: 0; font-size: 12px; margin-top: 1px; }
+  .pu-example b { color: var(--text); font-weight: 500; }
+
+  .pu-c1 { --pu-col: #00f5ff; --pu-rgb: 0,245,255; }
+  .pu-c2 { --pu-col: #b44fff; --pu-rgb: 180,79,255; }
+  .pu-c3 { --pu-col: #00ff88; --pu-rgb: 0,255,136; }
+  .pu-c4 { --pu-col: #ff6b35; --pu-rgb: 255,107,53; }
+  .pu-c5 { --pu-col: #ff2d78; --pu-rgb: 255,45,120; }
+  .pu-c6 { --pu-col: #a3e635; --pu-rgb: 163,230,53; }
+  .pu-c7 { --pu-col: #fbbf24; --pu-rgb: 251,191,36; }
+  .pu-c8 { --pu-col: #38bdf8; --pu-rgb: 56,189,248; }
+</style>
+<style>
+    @font-face {
+    font-family: 'liner-flare';
+    src: url('chrome-extension://bmhcbmnbenmcecpmpepghooflbehcack/fonts/ABCArizonaFlare-Regular.woff2') format('woff2');
+  }
+</style><style type="text/css">
+              html body p,span {
+                  -webkit-user-select: text !important;
+                  -khtml-user-select: text !important;
+                  -moz-user-select: text !important;
+                  -ms-user-select: text !important;
+                  user-select: text !important;
+              }
+
+
+              lighter {
+                  font-family: inherit !important;
+                  font-size: inherit !important;
+                  font-weight: inherit !important;
+                  cursor: pointer !important;
+              }
+
+              lighter {
+                background-image: initial !important;
+              }
+
+
+              l-core.L-underline {
+                border-bottom: 2px solid rgba(64, 158, 255, 1) !important;
+                animation: L-coreBorderAnimation 1s;
+                background: rgba(64, 158, 255, 0.2) !important;
+                cursor: pointer !important;
+              }
+
+              l-core.L-auto-highlight {
+                cursor: pointer;
+                text-decoration: underline;
+                text-decoration-style: dotted;
+                text-decoration-color: #EAFFB6;
+                background: #EAFFB6;
+              }
+              
+          
+              
+              l-core.L-auto-highlight.active {
+                cursor: pointer;
+                text-decoration: underline;
+                text-decoration-style: dotted;
+                text-decoration-color: #ddf997;
+                background: #ddf997; 
+              }
+
+              l-core.L-auto-highlight.L-hidden {
+                cursor: auto;
+                text-decoration: auto;
+                text-decoration-style: revert;
+                text-decoration-color: inherit;
+                background: inherit;
+              } 
+
+
+              l-core.L-summary-content {
+                background: #FFCA90 !important;
+                cursor: pointer !important;
+              }
+
+              l-core.L-underline.L-bgHover {
+                background: #ECEFED !important;
+                transition: background 0.2s !important;
+              }
+
+              @keyframes L-coreBorderAnimation {
+                0% {
+                  border-bottom-color: rgba(64, 158, 255, 0.5)
+                }
+                100% {
+                  border-bottom-color: rgba(64, 158, 255, 1)
+                }
+              }
+
+              .ab-iam-root {
+                  z-index: 99999999999999999999 !important;
+              }
+
+              .OrderDetails-items {
+                  display: none;
+              }
+
+              .OrderDetails-footer .OrderDetailsFooter-subtotal {
+                  display: none;
+              }
+
+              .OrderDetails-footer .OrderDetailsFooter-subtotalItems {
+                  display: none;
+              }
+
+              .OrderDetails-footer .OrderDetails-total {
+                  display: none;
+              }
+
+              .PSPDFKit-Popover-Text-Markup-Toolbar {
+                  display: none;
+              }
+
+              .liner-mini-button {
+                  display: none;
+                  position: absolute !important;
+                  width: auto;
+                  height: 30px !important;
+                  z-index: 999999999999 !important;
+              }
+
+              .liner-mini-button .liner-mb {
+                  display: flex;
+                  cursor: pointer !important;
+                  max-width: initial !important;
+                  width: 30px !important;
+                  height: 30px !important;
+                  position: absolute !important;
+                  left: 0 !important;
+                  top: 0 !important;
+                  opacity: 1 !important;
+                  border: none !important;
+                  -webkit-box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2) !important;
+                  -moz-box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2) !important;
+                  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2) !important;
+                  background-color: #ffffff !important;
+                  border-radius: 40px !important;
+                  background-size: 20px !important;
+                  background-position: center !important;
+                  background-repeat: no-repeat !important;
+                  background-image: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xMi4wNCAwLjk5OTk5OEwyLjU5IDEwLjQ1QzIuMjIgMTAuODMgMiAxMS4zMyAyIDExLjg2VjE0QzIgMTUuMTEgMi45IDE2IDQgMTZINi4xM0M2LjY2IDE2IDcuMTcgMTUuNzkgNy41NCAxNS40MUwxNi45OSA1Ljk2QzE4LjE2IDQuNzkgMTguMTcgMi44OSAxNyAxLjcyTDE2LjI4IDAuOTk5OTk4QzE1LjExIC0wLjE3MDAwMyAxMy4yMSAtMC4xNzAwMDMgMTIuMDQgMC45OTk5OThaTTcuODg0MDEgMTIuOTQ0N0w2LjQ3MjI3IDE0LjM1NjRMNi40NjUyOSAxNC4zNjM2QzYuMzg0NTUgMTQuNDQ2NSA2LjI2NTIyIDE0LjUgNi4xMyAxNC41SDRDMy43MjM1NCAxNC41IDMuNSAxNC4yNzY3IDMuNSAxNFYxMS44NkMzLjUgMTEuNzU0MyAzLjU0MzA2IDExLjYyMzggMy42NTk2NSAxMS41MDE3TDUuMDUwMzIgMTAuMTExTDcuODg0MDEgMTIuOTQ0N1pNOC45NDQ2NyAxMS44ODRMMTUuOTI5MyA0Ljg5OTM0QzE2LjUyMDEgNC4zMDg2IDE2LjUxNyAzLjM1ODM3IDE1LjkzOTMgMi43ODA2NkwxNS4yMTkzIDIuMDYwNjZDMTQuNjM1MSAxLjQ3NjQ0IDEzLjY4NDkgMS40NzY0NCAxMy4xMDA2IDIuMDYwNjZMNi4xMTA5OCA5LjA1MDMyTDguOTQ0NjcgMTEuODg0WiIgZmlsbD0iIzRCNTk2NiIvPgo8L3N2Zz4K") !important;
+
+              }
+
+              .liner-mini-button .liner-mb:not(.liner-mb-disabled)::after {
+                position: absolute !important;
+                bottom: 5px !important;
+                left: 5px !important;
+                content: '' !important;
+                background: #ffff83;
+                width: 20px !important; 
+                height: 3px !important;
+                border-radius: 2px !important;
+              }
+
+              .liner-mini-button .liner-mb.liner-mb-disabled {
+                background-size: 30px !important;
+                background-image: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIHZpZXdCb3g9IjAgMCAzMCAzMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTUiIGN5PSIxNSIgcj0iMTUiIGZpbGw9IndoaXRlIi8+CjxtYXNrIGlkPSJtYXNrMF84Ml85NTkiIHN0eWxlPSJtYXNrLXR5cGU6bHVtaW5hbmNlIiBtYXNrVW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4PSIwIiB5PSIwIiB3aWR0aD0iMzAiIGhlaWdodD0iMzAiPgo8Y2lyY2xlIGN4PSIxNSIgY3k9IjE1IiByPSIxNSIgZmlsbD0id2hpdGUiLz4KPC9tYXNrPgo8ZyBtYXNrPSJ1cmwoI21hc2swXzgyXzk1OSkiPgo8cmVjdCB4PSI1IiB5PSIyMiIgd2lkdGg9IjIwIiBoZWlnaHQ9IjMiIHJ4PSIxLjUiIGZpbGw9IiNFREYyRjciLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xNy4wNCA2TDcuNTkgMTUuNDVDNy4yMiAxNS44MyA3IDE2LjMzIDcgMTYuODZWMTlDNyAyMC4xMSA3LjkgMjEgOSAyMUgxMS4xM0MxMS42NiAyMSAxMi4xNyAyMC43OSAxMi41NCAyMC40MUwyMS45OSAxMC45NkMyMy4xNiA5Ljc5IDIzLjE3IDcuODkgMjIgNi43MkwyMS4yOCA2QzIwLjExIDQuODMgMTguMjEgNC44MyAxNy4wNCA2Wk0xMi44ODQgMTcuOTQ0N0wxMS40NzIzIDE5LjM1NjRMMTEuNDY1MyAxOS4zNjM2QzExLjM4NDUgMTkuNDQ2NSAxMS4yNjUyIDE5LjUgMTEuMTMgMTkuNUg5QzguNzIzNTQgMTkuNSA4LjUgMTkuMjc2NyA4LjUgMTlWMTYuODZDOC41IDE2Ljc1NDMgOC41NDMwNiAxNi42MjM4IDguNjU5NjUgMTYuNTAxN0wxMC4wNTAzIDE1LjExMUwxMi44ODQgMTcuOTQ0N1pNMTMuOTQ0NyAxNi44ODRMMjAuOTI5MyA5Ljg5OTM0QzIxLjUyMDEgOS4zMDg2IDIxLjUxNyA4LjM1ODM3IDIwLjkzOTMgNy43ODA2NkwyMC4yMTkzIDcuMDYwNjZDMTkuNjM1MSA2LjQ3NjQ0IDE4LjY4NDkgNi40NzY0NCAxOC4xMDA2IDcuMDYwNjZMMTEuMTExIDE0LjA1MDNMMTMuOTQ0NyAxNi44ODRaIiBmaWxsPSIjOUFBN0IzIi8+CjxjaXJjbGUgY3g9IjIyLjUiIGN5PSIyMC41IiByPSI0Ljc1IiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjRjM1NzUwIiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8cGF0aCBkPSJNMTkuNSAyMy41TDI1LjUgMTcuNSIgc3Ryb2tlPSIjRjM1NzUwIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InNxdWFyZSIvPgo8L2c+Cjwvc3ZnPgo=") !important;
+              }
+
+              .liner-page-tooltip-body-point {
+                  position: absolute !important;
+                  left: 2px !important;
+                  top: 9px !important;
+                  width: 8px !important;
+                  height: 8px !important;
+                  z-index: 2 !important;
+                  background-color: #52565d !important;
+                  border-top: 1px solid #969aa2 !important;
+                  border-left: 1px solid #969aa2 !important;
+                  border-top-left-radius: 4px !important;
+                  transform: rotate(317deg) skew(16deg, 12deg) !important;
+              }
+
+              .liner-page-text-only-tooltip {
+                  position: relative !important;
+              }
+
+              .liner-page-tooltip-body {
+                  display: table !important;
+                  margin-left: 6px !important;
+                  padding: 5px 11px !important;
+                  background-color: #52565d !important;
+                  border: 1px solid #969aa2 !important;
+                  border-radius: 8px !important;
+                  box-shadow: 0 4px 8px 0 rgba(39, 43, 49, 0.3) !important;
+                  font-family: system-ui !important;
+                  font-stretch: normal !important;
+                  font-style: normal !important;
+                  font-weight: 400 !important;
+                  line-height: 1.3em !important;
+                  letter-spacing: -.35px !important;
+                  font-size: 12px !important;
+                  color: #fff !important;
+                  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5) !important;
+              }
+
+              .liner-page-tooltip-body span {
+                  display: inline-block !important;
+              }
+
+              .liner-mini-tooltip {
+                  display: none;
+                  position: absolute !important;
+                  z-index: 1003 !important;
+              }
+
+              .liner-mini-tooltip.liner-enabled {
+                  width: 186px !important;
+                  height: 30px !important;
+                  padding: 6px 2px 6px 35px !important;
+                  box-sizing: border-box !important;
+                  border-radius: 30px !important;
+                  box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.2) !important;
+                  background-color: #fff !important;
+              }
+
+              .liner-mini-color-circle {
+                  display: flex !important;
+                  align-items: center !important;
+                  justify-content: center !important;
+                  position: relative !important;
+                  width: 18px !important;
+                  height: 18px !important;
+                  margin: 0 3px !important;
+                  float: left !important;
+                  border-radius: 50% !important;
+                  cursor: pointer !important;
+              }
+
+              .liner-mini-color-circle.liner-color-lock {
+                user-select: none !important;
+              }
+
+              .liner-color-label, .liner-youtube-color-label {
+                  display: none;
+                  position: absolute;
+                  max-width: 80px;
+                  text-overflow: ellipsis;
+                  overflow: hidden;
+                  white-space: nowrap;
+                  height: 17px;
+                  top: -24px;
+                  padding: 2px 3px 0px 3px;
+                  color: white;
+                  background-color: #52565D;
+                  border-radius: 2px;
+                  font-family: system-ui !important;
+                  font-weight: 400;
+                  font-size: 11px;
+                  line-height: 13px;
+              }
+
+              .liner-mini-color-circle:hover .liner-color-label {
+                display: block;
+              }
+
+              .liner-color-label.LinerHover, .liner-youtube-color-label.LinerHover {
+                display: block;
+              }
+
+              .liner-tooltip-icon:hover, .liner-youtube-tooltip-icon:hover {
+                  background-color: #f2f3f7 !important;
+                  border-radius: 30px !important;
+                  transition: background-color 0.3s !important;
+              }
+
+              .liner-tooltip-color-picker-icon-part, .liner-youtube-tooltip-color-picker-icon-part {
+                  position: absolute !important;
+                  display: inline-block !important;
+                  width: 18px !important;
+                  height: 18px !important;
+                  border-radius: 100px !important;
+              }
+
+              .liner-tooltip-menu .liner-tooltip-color, .liner-youtube-tooltip-menu .liner-youtube-tooltip-color {
+                  position: absolute !important;
+                  top: 3px !important;
+                  left: 10px !important;
+                  display: inline-block !important;
+                  width: 28px !important;
+                  height: 28px !important;
+              }
+
+              .liner-youtube-tooltip-menu .liner-youtube-tooltip-color {
+                cursor: pointer !important;
+              }
+
+              .liner-tooltip-menu.liner-desktop .liner-tooltip-color, .liner-youtube-tooltip-menu .liner-youtube-tooltip-color {
+                position: unset !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+              }
+
+              .liner-tooltip-menu .liner-tooltip-comment, .liner-youtube-tooltip-menu .liner-youtube-tooltip-comment {
+                  display: inline-block !important;
+                  position: absolute !important;
+                  top: 3px !important;
+                  left: 46px !important;
+                  width: 28px !important;
+                  height: 28px !important;
+                  cursor: pointer !important;
+                  background-image: url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik00LjUgNUM0LjIyMzg2IDUgNCA1LjIyMzg2IDQgNS41VjE2QzQgMTYuMjAyMiA0LjEyMTgyIDE2LjM4NDUgNC4zMDg2NiAxNi40NjE5QzQuNDk1NSAxNi41MzkzIDQuNzEwNTUgMTYuNDk2NiA0Ljg1MzU1IDE2LjM1MzZMNy4yMDcxMSAxNEgxNS41QzE1Ljc3NjEgMTQgMTYgMTMuNzc2MSAxNiAxMy41VjUuNUMxNiA1LjIyMzg2IDE1Ljc3NjEgNSAxNS41IDVINC41Wk01IDE0Ljc5MjlWNkgxNVYxM0g3QzYuODY3MzkgMTMgNi43NDAyMSAxMy4wNTI3IDYuNjQ2NDUgMTMuMTQ2NEw1IDE0Ljc5MjlaIiBmaWxsPSIjNTA1NTVDIi8+CjxwYXRoIGQ9Ik0xOS41IDhIMTdWOUgxOVYxNy43OTI5TDE3LjM1MzYgMTYuMTQ2NEMxNy4yNTk4IDE2LjA1MjcgMTcuMTMyNiAxNiAxNyAxNkg5VjE1SDhWMTYuNUM4IDE2Ljc3NjEgOC4yMjM4NiAxNyA4LjUgMTdIMTYuNzkyOUwxOS4xNDY0IDE5LjM1MzZDMTkuMjg5NCAxOS40OTY2IDE5LjUwNDUgMTkuNTM5MyAxOS42OTEzIDE5LjQ2MTlDMTkuODc4MiAxOS4zODQ1IDIwIDE5LjIwMjIgMjAgMTlWOC41QzIwIDguMjIzODYgMTkuNzc2MSA4IDE5LjUgOFoiIGZpbGw9IiM1MDU1NUMiLz4KPC9zdmc+Cg==) !important;
+                  background-size: 24px 24px !important;
+                  background-position: center !important;
+                  background-repeat: no-repeat !important;
+              }
+
+              .liner-tooltip-menu.liner-desktop .liner-tooltip-comment, .liner-youtube-tooltip-menu .liner-youtube-tooltip-comment {
+                position: unset !important;
+              }
+
+              .liner-tooltip-menu .liner-tooltip-undo, .liner-youtube-tooltip-menu .liner-youtube-tooltip-undo {
+                  display: inline-block !important;
+                  position: absolute !important;
+                  top: 3px !important;
+                  right: 9px !important;
+                  width: 28px !important;
+                  height: 28px !important;
+                  background-image: url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik02IDZINVY3SDYuMDUzNTdMNi42MDc1IDE3LjMzOTdDNi42ODczOCAxOC44MyA4LjAwNTEzIDIwIDkuNjAzNzUgMjBIMTQuMzk2MkMxNS45OTQ5IDIwIDE3LjMxMjYgMTguODMgMTcuMzkyNSAxNy4zMzk3TDE3Ljk0NjQgN0gxOVY2SDE4SDE1LjM0NjVMMTUuMDYwMiA1LjIzNjE1QzE0Ljc3OTggNC40ODkzNSAxNC4wMTYxIDQgMTMuMTY4OSA0SDEwLjgzMTFDOS45ODM5NCA0IDkuMjIwMjEgNC40ODkzNSA4LjkzOTkxIDUuMjM1OTJMOC42NTM0NiA2SDZaTTkuNzIxNDIgNkgxNC4yNzg2TDE0LjEyMzkgNS41ODc0MkMxMy45OTU0IDUuMjQ1MDcgMTMuNjEyOSA1IDEzLjE2ODkgNUgxMC44MzExQzEwLjM4NzEgNSAxMC4wMDQ2IDUuMjQ1MDcgOS44NzYxOCA1LjU4NzE4TDkuNzIxNDIgNlpNMTYuOTQ1IDdINy4wNTUwMUw3LjYwNjA3IDE3LjI4NjFDNy42NTY3IDE4LjIzMDkgOC41MjI4OCAxOSA5LjYwMzc1IDE5SDE0LjM5NjJDMTUuNDc3MSAxOSAxNi4zNDMzIDE4LjIzMDkgMTYuMzkzOSAxNy4yODYyTDE2Ljk0NSA3Wk0xMCA5VjE2SDExVjlIMTBaTTEzIDE2VjlIMTRWMTZIMTNaIiBmaWxsPSIjNTA1NTVDIi8+Cjwvc3ZnPgo=) !important;
+                  background-size: 24px 24px !important;
+                  background-position: center !important;
+                  background-repeat: no-repeat !important;
+              }
+
+              .liner-tooltip-menu.liner-desktop .liner-tooltip-comment, .liner-youtube-tooltip-menu .liner-youtube-tooltip-comment {
+                position: unset !important;
+              }
+
+              .liner-tooltip-menu.liner-desktop .liner-tooltip-undo, .liner-youtube-tooltip-menu .liner-youtube-tooltip-undo {
+                position: unset !important;
+              }
+
+              .liner-tooltip-wrap .liner-color-picker, .liner-youtube-tooltip-wrap .liner-youtube-color-picker {
+                  display: none;
+                  width: 207px !important;
+                  height: 30px !important;
+                  margin-left: -43px !important;
+                  box-sizing: border-box !important;
+                  padding: 6px 0px !important;
+                  border-radius: 15px !important;
+                  -webkit-backdrop-filter: blur(10.5px) !important;
+                  backdrop-filter: blur(10.5px) !important;
+                  -webkit-box-shadow: 0 2px 4px 0 rgba(39, 43, 49, 0.2) !important;
+                  -moz-box-shadow: 0 2px 4px 0 rgba(39, 43, 49, 0.2) !important;
+                  box-shadow: 0 2px 4px 0 rgba(39, 43, 49, 0.2) !important;
+                  background-color: #fff !important;
+              }
+
+              .liner-color-picker .liner-color-circle, .liner-youtube-color-picker .liner-youtube-color-circle {
+                  float: left !important;
+                  width: 18px !important;
+                  height: 18px !important;
+                  margin: 0 5px !important;
+                  border-radius: 50% !important;
+              }
+
+              .liner-color-lock, .liner-youtube-color-lock {
+                  background-size: 6px 8px !important;
+                  background-position: center !important;
+                  background-repeat: no-repeat !important;
+                  background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAeCAYAAAA2Lt7lAAAAAXNSR0IArs4c6QAAAkpJREFUSA3tVj1oFEEUft/sXm6FIJgItgFjbMQiloIihqDYJAgHSrSLWJ0KEe9Wz4yR7F4lBEsrxVpBEFEIIikigo2VPym08Qd/GpFL8Paeby7Zu93lNneRNAeZ5v1973s7b5aZB1pnaf3cXqFXYxQEJwkYJuIBZvwF8VcmLBLo0fC+3Q9yuVyQRoO0QEH7o6jRbWYeSsMYP4AlkDrvzVyZb4WzWjnd6/4lYr7HTDtbxRO+PgJPHDo88nvhxfzLRIxU0uHq8uka8y0hX4uhogBfwRpxrMyu/u2ZXtvCUSjy5Pv/mHyDNTkmN8kXa1HR8/q5gg+SssMAZfuLqidzavba1KdkorG19gdWanxfChw0NkC/yKEh33V/Gtus2A54GedCckF/RnbbeBq5Sda6+JGc3nH5yi/GlkJ9VFGTRg9XrID8HWONgMJl7+rFb6GdJn03/51glRpxNDmML1ZA7MEQ2EP2s1BvK1Ww0MTwnqaeKFDf4lpU66kfUeB6uq/d92E8ymF8yR2EuE2T3V8AhZLHm9aPFkTd3yI7uqvyTTd2dURjG9Gjbe/+Fm3toO3Zb7WofYvkHV0OUeZNDvX/lVEOw61kkHrXIEu8pw3/RpQ4x1sUS15ertO5VQ4EUJgj2HeydGBJ6yPVTrhXJ8DXg8TVSa7xBXn+6/OWgspDJjcUp8uPZSQ43glZxxjgiX+jcEJmKjAcPiNjysOOk9sBhctR2Yk6dxQr8+gxmUfPysO9X+ruFRm7baPYqC6HWTVnKfINCHe9mcLTMP4PC7C4CQYvfhkAAAAASUVORK5CYII=) !important;
+              }
+
+              .liner-color-picker .liner-color-circle.liner-color-yellow, .liner-youtube-color-picker .liner-youtube-color-circle.liner-youtube-color-yellow {
+                  margin-left: 11px !important;
+              }
+
+              .liner-color-setting, .liner-youtube-color-setting {
+                  background-repeat: no-repeat !important;
+                  background-size: contain !important;
+                  background-position: center !important;
+                  background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAACE4AAAhOAFFljFgAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAQMSURBVHgB7ZlrTttAEMdn/SD08QFO0OQ7ASyRVCRFSm6QnqBwAuAEhBMUTkA4AfQEiYoAiVQKJfQzuQF8aVWwvdsZC9oQP3bXmIfU/KQokT37mB3v7H8cgDFj/m8YZET7uJfPWdYe/pxPNGRscO269fqiM4AMMCAjJm17A2STJ4TIT9rmBmREZg4IIeST/2vLlG1lZOcAQF7DXMc2kUwcaPd6U7iZpjSaTFEbyAAlB2iwg26vFnd/wtVf0Ylf8W0OT87nKSmAAtIsdPTtrIHP7E6wwphBBOebN77fucsi5FzOo03J1kALtnXtudvD/Ux61ioHWLuLpg9efankdBJ7AZkDJ+cXwEQ+1JCxFu7GwfCA2uCCcOFvW2C+80Esh/rB+5WFmUJiF5A4+f4qWmzBM0IRr76fa8bdj3UgOJhMux21+k/M1bXlFeqOcxV1M3YTBwfT80+ewD1mxx58kRG4lQUX8IKI29CREZi0rB14YVhgRUYh5MBXSpsANUgJtr3Cz6YQnlMpFRl96DdKjRXKWpASmlPUWWSNXjA8fO7N1CJ1/7XlrTgjG65adk7xiz6tw26/ib2nEnOmb5CG6gxfC0XAzfFWypXax9X+6MRkizuqpWJTMNgGXZgYMMH3Ry+HHKB0xXy/ThMCnc49b13VvLpQXNNcpP1Xpu8sRtQQkZuYDGk16VkGBRgYnUXNAoVzoRgFtp4U2UQxR+H2MSggwRPuLmgSPKoSaOxKaSZRCUjV6FKp2JHZvDFz2mcGPaqUseCBY2dW0DwXUgcOuv2azOanf10ATei0l6lYqgtAQqIDpEZNHAtknXCjBppMmGZNZsOY6B13+4lnRrQWCoqUQE40QI1ExRhFXJ0RBdUev113s66SRgMh59o9UJ88QdXUnqrxcfeHltJFGbKcs+12VB0dcsBmRiONjCatctTt7yXVsjSBo+7ZZwG8CdoDiPyEa4YWNaSFhGmcQnoauFLz+Ny2uGBfquWZoK9jdMq3jIbhmqsPqTF8I5x2I/cATqD9EEX6SARaa/RiZBbyFCXEUxKntSIdoBMwlWJ8JCgLxWmt2HPgxvSasqP+SUClC5hC427HOhDkdP78URAcNpOUrsKLrTM8cFj+XqcYGSZglzM+MARbHb2vPDmKsBDrjBIGY59CBrj6lYXZRJki1UI+YyvDA1KNgGVjoVIurn0ozW1R8ZNmv1Ab6qdanm1VyrPLuEkLw3UzjeWLf2PHoVT8Uh7nJkzd1rYhDk9684xZPdBA3HhOtRrdHwnIt5Z36ihIk0z+YrrVTpc6bVA7Tetopzgy+48M3zZcarzkvcJDaRoyILOCBic/0LB9iFy5R3YVmeDflW3xtTlkRHYR8FFhqr0q6SQdTGPGjNHjD6xutmM8IxWUAAAAAElFTkSuQmCC) !important;
+              }
+
+              .liner-color-yellow {
+                background-color: #FFFF83;
+              }
+
+              .liner-color-green {
+                background-color: #A6FFE9;
+              }
+
+              .liner-color-orange {
+                background-color: #FFC7BA;
+              }
+
+              .liner-color-violet {
+                background-color: #D9C3FF;
+              }
+
+              .liner-color-blue {
+                background-color: #B8EEFF;
+              }
+
+              .liner-color-pink {
+                background-color: #FFD0EF;
+              }
+
+              .liner-upload-pdf-btn {
+                  position: fixed;
+                  right: 17px;
+                  top: 61px;
+                  width: 40px;
+                  height: 40px;
+                  background-image: url(data:image/png;base64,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);
+                  background-size: contain;
+                  border-radius: 20px;
+                  cursor: pointer;
+                  -webkit-box-shadow: 0 2px 8px 0 rgba(39, 43, 49, 0.3);
+                  -moz-box-shadow: 0 2px 8px 0 rgba(39, 43, 49, 0.3);
+                  box-shadow: 0 2px 8px 0 rgba(39, 43, 49, 0.3);
+                  transition: all 0.2s !important;
+                  z-index: 999999999 !important;
+              }
+
+              .liner-upload-pdf-btn.disabled {
+                  opacity: 0.5;
+                  cursor: auto;
+                  -webkit-box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.2);
+                  -moz-box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.2);
+                  box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.2);
+                  cursor: progress;
+              }
+
+              .liner-upload-pdf-tooltip {
+                  position: fixed;
+                  display: none;
+                  font-family: system-ui !important;
+                  right: 10px;
+                  top: 105px;
+                  padding: 4px;
+                  border-radius: 3px;
+                  background-color: #323639;
+                  font-size: 10px;
+                  font-weight: normal;
+                  font-stretch: normal;
+                  font-style: normal;
+                  line-height: normal;
+                  letter-spacing: normal;
+                  text-align: center;
+                  color: #fff;
+                  z-index: 999999999 !important;
+              }
+
+              .liner-upload-pdf-banner {
+                  display: none;
+                  font-family: system-ui !important;
+                  position: fixed;
+                  top: 117px;
+                  right: 16px;
+                  background-color: #00bdb8;
+                  color: #fff;
+                  -webkit-box-shadow: 0 2px 8px 0 rgba(39, 43, 49, 0.3);
+                  -moz-box-shadow: 0 2px 8px 0 rgba(39, 43, 49, 0.3);
+                  box-shadow: 0 2px 8px 0 rgba(39, 43, 49, 0.3);
+                  padding: 14px 12px;
+                  font-size: 16px;
+                  font-weight: bold;
+                  font-stretch: normal;
+                  font-style: normal;
+                  line-height: normal;
+                  letter-spacing: -0.4px;
+                  border-radius: 16px 4px 16px 16px;
+                  z-index: 999999999 !important;
+              }
+
+              .liner-upload-pdf-progress-bar {
+                  background-color: #00bdb8 !important;
+                  position: fixed;
+                  top: 0;
+                  left: 0;
+                  width: 0%;
+                  height: 4px;
+                  z-index: 999999999 !important;
+              }
+
+              .liner-picked-search-result-bar {
+                  position: absolute !important;
+                  left: -20px !important;
+                  background-color: #798AFF;
+                  width: 4px;
+              }
+
+              .L-AIAnswer {
+                background-color: #4058FF !important;  
+              }
+
+              .L-AIAnswerWrapper {
+                position: relative;
+              }
+
+              .L-AIAnswer--text { 
+                font-family: system-ui !important;
+                position: absolute;
+                left: 0;
+                top: -4px;
+                display: block;
+                word-break: keep-all;
+                padding: 4px 6px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background-color: #4058FF;
+                font-style: normal;
+                font-weight: 700;
+                font-size: 11px;
+                line-height: 13px;
+                color: #fff;
+                border-radius: 5px;
+                white-space: nowrap;
+              }
+
+              .liner-picked-search-result-bar.liner-my-highlight {
+                  background-color: #fff881 !important;
+              }
+
+              .liner-picked-search-result-link {
+                  display: none !important;
+                  /* display: inline-block !important; */
+                  color: #00bdb8 !important;
+                  margin-top: 4px !important;
+                  text-decoration: none !important;
+              }
+
+              .liner-picked-search-result-link.liner-picked-search-result-link-scholar {
+                  margin-top: 8px !important;
+              }
+
+              .liner-picked-search-result-link:hover {
+                  color: #00a7a0 !important;
+              }
+
+              .liner-picked-search-result-link .liner-picked-search-result-arrow {
+                  background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAYCAYAAAAlBadpAAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAD6ADAAQAAAABAAAAGAAAAADV9pCbAAAAt0lEQVQ4Ec2UzQ3CMAxGHdQ1OgwXBqm6Bx0E2KNIwDAM4uZrRKLI+bE5IHxp6vq9xI0Sov+Ix7rQc70Ss9MsaIhFAInPxD7zuvshz+Qc3qpxiF8cjXHMPHnBpbeCBB9PmOlmEeS9odcw4xQlEAaxaCGHQRgEEjYIyrBSUIcVgjbcEaStQqEx2jN3/nwd7oBYZBlWgGVYCUrYAOawEUzwFyDgsM849ExvJPZonKRPiXwaryEp+FVmA0eInXoUq2t+AAAAAElFTkSuQmCC) !important;
+                  width: 5px !important;
+                  height: 8px !important;
+                  display: inline-block !important;
+                  background-size: contain !important;
+                  vertical-align: text-top !important;
+                  margin-left: 4px !important;
+                  margin-top: 4px !important;
+              }
+
+              .liner-picked-search-result-description {
+                  display: none;
+                  z-index: 9999999999999999999 !important;
+                  width: 260px !important;
+                  padding: 16px 20px !important;
+                  position: absolute !important;
+                  left: initial !important;
+                  border-radius: 8px !important;
+                  box-shadow: 0 10px 20px 0 rgba(39, 43, 49, 0.15) !important;
+                  border: solid 1px #eef1f4;
+                  background-color: #ffffff;
+              }
+
+              .liner-picked-search-result-description .liner-picked-search-result-description-title {
+                  font-family: system-ui !important;
+                  font-size: 14px !important;
+                  font-weight: bold !important;
+                  font-stretch: normal !important;
+                  font-style: normal !important;
+                  line-height: normal !important;
+                  color: #969aa2;
+                  margin: 0 !important;
+                  margin-bottom: 8px !important;
+              }
+
+              .liner-picked-search-result-description .liner-picked-search-result-description-content {
+                  font-family: system-ui !important;
+                  font-size: 14px !important;
+                  font-weight: normal !important;
+                  font-stretch: normal !important;
+                  font-style: normal !important;
+                  line-height: 1.43 !important;
+                  color: #52565d;
+                  margin: 0 !important;
+              }
+
+              .liner-picked-search-result-information {
+                  display: inline-block !important;
+                  margin-top: 4px !important;
+                  font-size: 12px !important;
+                  font-weight: 400 !important;
+                  font-stretch: normal !important;
+                  font-style: normal !important;
+                  line-height: normal !important;
+                  color: #7c828f !important;
+                  cursor: pointer !important;
+              }
+
+              .liner-picked-search-result-information.liner-my-highlight {
+                  cursor: initial !important;
+              }
+
+              .liner-picked-search-result-information.liner-picked-search-result-information-scholar {
+                  margin-top: 6px !important;
+                  position: relative !important;
+              }
+
+              .liner-picked-search-result-information .liner-picked-search-result-information-icon {
+                  position: relative !important;
+                  top: 3px !important;
+                  display: inline-block !important;
+                  margin-right: 2px !important;
+                  width: 14px !important;
+                  height: 14px !important;
+                  background-size: 14px 14px !important;
+                  background-repeat: no-repeat !important;
+                  background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACoAAAAqCAYAAADFw8lbAAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAKqADAAQAAAABAAAAKgAAAADUGqULAAAFMklEQVRYCdWZT4hbRRzHfzNJmhxEdqEKDbKioLCCevLSrYdF60VZ0UMU2S24GrcetIJgvajVnhQ8LB7sGl2hu4jmYOniH7DKHmx78aSCBQWlq0TwDw22YLKb98bfd978Xt57m6xJttnXPkjm//w+mZk385tvFG3jWXh/+Xa/RVNE/m1EqmjIFMmoou1SmZoiVSMy/NE/6CytzD0+/f2g5lS/DQFnWv6sT+pBMuamvtor9Ysmc1Jl9WK/0D2DLhyvjnnN5lGGm2Y43Rfg5sr8O9VyJp9/ae5AaW1z8eac/wWtVqu7/vqn+Rr55jluno93oS6Qok+Z+pQhWsuYXG1kRNcuXswrz/t3j6c2imxgzCfaT4bu52UwGm2vFDWMUvO7r82/XCqV1qNlyfiWoIuL1esarcbH3GhftKFS6oTW+q1bby5+PTk52YqWdYuvrq5mf/y5drfv+88YYx5K1DtdyBYenp0t/ZnID5NdQSuVD+7YIG+Fp/pGqc2AZzIZeuGp2ZmzkjdI+M7i0l7PozcYeCJsr9T5HGWmyuXHvgvzIpGOoBbSeGd4qq5BXQb0eJqeP/jkzHyk7bajx95dOmQMvcnAmaAzdSmnMhOdYDeB2un2mt+EI6morkmVDpZnTm2brEMHC+8t3+f5/ke8hkdsMY9sIZO/K7kMYm8vXhy7JmW6GTJHu/YOCxJgc09MfwEb/FLWLSjbBgNYbNp9ZaOJv+vrRzltXxw73USlcvnRc9E63eKyOyifDqCO0XS8l7cZdWGDR/YR3zefuWWwz+40RC+iHE84otgnSfnPBtlYl7wm+5hut4Ud5tNpDz68nR12xqTLLUOMLGxKJWXMIcvkMkJQbOa8sAvIx9vd74sjIymGbD9udKN5W8VhE7ZRByz2gHENLCiORXfi2GxsQa58x4OYbT4FLRtTWFCc3RLnX3RikH0SazL5qzrlJesk07ANBpevHVsAah0MKeETJ9m4lzReHNLqdfaYfscHcZvXS+NEHZx6kiVsKtjcW98GBerC+C03XN/rsSidXe4Qx+25n377Q3yDnMreqTdMi/3J4FFkPkkbEiRgAIvDIjBq3hLGJYN0ZiinT9h/HxFep19KdTDyhg+PnJ00PMb/NYgM9v12ZekV3rCPoDUbOvJ0eebVwXqyRGvttqqo7fXB5cCfbBemG4uygJFvBu6Ow1xwetPFa1uPsTCj3UelGJ65xNMOkyzsweGWGDy4Pkg87TDGwow6uNI6UL7jpA0o9nHfkjgYeerbI8rzPiaFaYdxFh5R9lJCf5O3lnvTBhT79uYqCQgYmZw+KWlD6gEcX5JOK7QM9nodEEBl0VaxYAUjyDKjuNKmBSh2AwanATAbGO32BJlFKuHeLfG0wiiDsFlQaEEMxcuCXy0WB3DvTgsStsHg7PuOLfBH3fQvCxzEAYnvdBizzfqUiGnhyQTBiqGaAONfNAFxYKchA0EiUE/YY2o4JosRgkJVU6TnBQ4KxrHK0n5JDzuELdgUOxDPokpf7Gy3d/N64yuuHIhiToDo9W4vRvoNK5UPxzdo/WyolhCd3j1SuCeq8IUjis5RAFWNncnz1hjLLOhgmCOLvmOQkHSYIQoJlhgoMqD5QFVj1/cS0viV7FZ/Pow1a9ck990eSRbJ2HZSdwJGbOqRIc9VITsK7FUh5AqsiF/dpHF7W8SlkO9bIo2jbb3uF0Uah7MDP4LX0aj0ixBb0GWRxqOdXvF/NkRhEb/i/75JAiPtVJapQBvo/ocYfF5WO1Y6Sd6d+u2U9x+vMIlu8mXhagAAAABJRU5ErkJggg==) !important;
+              }
+
+              .liner-pdf-highlight-badge {
+                  display: inline-block !important;
+                  cursor: pointer !important;
+                  background-color: #ffffff !important;
+                  border: 1px solid #ebebeb !important;
+                  border-radius: 2px !important;
+                  padding: 0 11px 0 20px !important;
+                  height: 14px !important;
+                  line-height: 16px !important;
+                  text-align: center !important;
+                  font-weight: normal !important;
+                  color: #4d5156 !important;
+                  font-size: 10px !important;
+                  letter-spacing: 0.75px !important;
+                  position: relative !important;
+                  top: -1px !important;
+                  margin-left: 5px !important;
+                  text-decoration: none !important;
+              }
+
+              .liner-pdf-highlight-badge.liner-pdf-highlight-badge-scholoar {
+                  position: absolute !important;
+                  top: 3px !important;
+              }
+
+              .liner-pdf-highlight-badge .liner-pdf-highlight-badge-icon {
+                  display: inline-block !important;
+                  background-image: url(data:image/png;base64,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) !important;
+                  background-repeat: no-repeat !important;
+                  background-size: contain !important;
+                  width: 14px !important;
+                  height: 14px !important;
+                  position: absolute !important;
+                  left: 0 !important;
+              }
+
+              .liner-pdf-highlight-badge .liner-pdf-highlight-badge-arrow {
+                  display: inline-block !important;
+                  background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAVCAYAAACZm7S3AAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAD6ADAAQAAAABAAAAFQAAAAAtZlQqAAAA8klEQVQ4EWNgGBTALyiiwS8ofM7///8ZiXEQC0wRSOP////qQXz/4AgGoAGpjIyM/2Hy2GgmuOD/f7IwNlBjsj8RLoBr3rhuZQrQrfPgBjAwJBEyAMVvIL+CNQA1wgwBGQg2GIsXUDSDNJBiAIZmUgzAqplYA+ABBtKADEDRxM4SksbIyHAHJg6MtyT/kKg4GB+nZpDff/5ZM+v/fwYVmGJw4K1ZtgiJD2MiaGIDDcPPxGoEWYWimRSNKJpJ1QjXTI5GkGZwaINzDyPTY5AACIBDFZTWsSRJiAoIyQzj3Lx+5YCGli4wWv/fw5WWYWoHngYAORedhCuO5fQAAAAASUVORK5CYII=) !important;
+                  background-repeat: no-repeat !important;
+                  background-size: 5px 7px !important;
+                  background-position: center;
+                  width: 11px !important;
+                  height: 14px !important;
+                  position: absolute !important;
+                  right: 0 !important;
+              }
+
+              #snippet-pdf-button, #snippet_popover_container, #snippet_screenshot_edit, #snippet_screenshot, #snippet_sidebar_container, .snippet-img-button,
+              #diigo-video-capture, #diigo-video-capture-wrapper, #diigolet-notice, #diigolet-dlg-sticky, #diigolet-csm, #diigo-chrome-installed, #diigo-pdf, #diigolet-chrome-css {
+                  display: none !important;
+              }
+
+              .tF2Cxc, .exp-outline {
+                  height: inherit !important;
+              }
+
+              .guider-button-prompt__button .artdeco-button__text {
+                  height: 16px !important;
+              }
+
+              .lytb-highlighter-in-control-tooltip {
+                  display: none;
+                  position: absolute !important;
+                  bottom: 58px;
+                  z-index: 1000 !important;
+              }
+              .lytb-highlighter-in-control-tooltip span {
+                  background-color: rgba(28,28,28,0.9) !important;
+                  border-radius: 2px !important;
+                padding: 5px 9px !important;
+                  color: #eee !important;
+                  font-weight: 500 !important;
+                  line-height: 15px !important;
+              }
+
+              .lytb-highlighter-in-control-opt-out-tooltip {
+                  display: none;
+                  position: absolute !important;
+                  bottom: 58px;
+                  z-index: 1000 !important;
+              }
+
+              .lytb-highlighter-in-control-opt-out-tooltip span {
+                  background-color: #080A0D !important;
+                  border-radius: 9px !important;
+                  padding: 5px 9px !important;
+                  color: #eee !important;
+                  font-weight: 500 !important;
+                  line-height: 15px !important;
+              }
+              
+
+              .lytb-summary-in-control-tooltip {
+                  display: none;
+                  position: absolute !important;
+                  bottom: 51px;
+                  z-index: 1000 !important;
+              }
+
+              .lytb-summary-in-control-tooltip span {
+                  background-color: rgba(28,28,28,0.9) !important;
+                  border-radius: 2px !important;
+                  padding: 5px 9px !important;
+                  color: #eee !important;
+                  font-weight: 500 !important;
+                  line-height: 15px !important;
+              }
+
+              ytd-thumbnail {
+                  transition: background-color 0.3s !important;
+              }
+
+              .text-wrapper.style-scope.ytd-video-renderer {
+                  transition: background-color 0.3s !important;
+              }
+
+
+              .ytd-video-renderer .picked-by-liner-users {
+                  background-color: transparent !important;
+              }
+
+              .liner-rel {
+                position: relative;
+              }
+          </style><style data-styled="active" data-styled-version="5.3.11"></style></head>
+<body data-liner-extension-version="7.18.68">
+
+<div id="progress" style="width: 0%;"></div>
+<canvas id="particles-canvas" width="1280" height="585"></canvas>
+<div id="toast"><i class="fas fa-check"></i> Copied to clipboard!</div>
+
+<!-- HAMBURGER -->
+<button id="hamburger" onclick="toggleNav()"><i class="fas fa-bars"></i></button>
+<div id="overlay" onclick="toggleNav()"></div>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="nav-logo">
+    <span>Prompt Engineering</span>
+    <small>// Notes for Freshers</small>
+  </div>
+  <div class="nav-section-label">Overview</div>
+  <a class="nav-link active" href="https://santhoshkumaroff.github.io/PromptEngineering_/#hero"><i class="fas fa-home"></i> Introduction</a>
+  <a class="nav-link" href="https://santhoshkumaroff.github.io/PromptEngineering_/#what"><i class="fas fa-lightbulb"></i> What is PE?</a>
+
+  <div class="nav-section-label">Core Types</div>
+  <a class="nav-link" href="https://santhoshkumaroff.github.io/PromptEngineering_/#types"><i class="fas fa-layer-group"></i> All 8 Types</a>
+  <a class="nav-link" href="https://santhoshkumaroff.github.io/PromptEngineering_/#zero-shot"><i class="fas fa-bolt"></i> Zero-Shot</a>
+  <a class="nav-link" href="https://santhoshkumaroff.github.io/PromptEngineering_/#one-shot"><i class="fas fa-crosshairs"></i> One-Shot</a>
+  <a class="nav-link" href="https://santhoshkumaroff.github.io/PromptEngineering_/#few-shot"><i class="fas fa-clone"></i> Few-Shot</a>
+  <a class="nav-link" href="https://santhoshkumaroff.github.io/PromptEngineering_/#cot"><i class="fas fa-brain"></i> Chain-of-Thought</a>
+  <a class="nav-link" href="https://santhoshkumaroff.github.io/PromptEngineering_/#role"><i class="fas fa-user-tie"></i> Role-Based</a>
+  <a class="nav-link" href="https://santhoshkumaroff.github.io/PromptEngineering_/#instruction"><i class="fas fa-list-check"></i> Instruction</a>
+  <a class="nav-link" href="https://santhoshkumaroff.github.io/PromptEngineering_/#contextual"><i class="fas fa-database"></i> Contextual</a>
+  <a class="nav-link" href="https://santhoshkumaroff.github.io/PromptEngineering_/#step"><i class="fas fa-stairs"></i> Step-by-Step</a>
+
+  <div class="nav-section-label">Mastery</div>
+  <a class="nav-link" href="https://santhoshkumaroff.github.io/PromptEngineering_/#bestpractices"><i class="fas fa-star"></i> Best Practices</a>
+  <a class="nav-link" href="https://santhoshkumaroff.github.io/PromptEngineering_/#mistakes"><i class="fas fa-triangle-exclamation"></i> Common Mistakes</a>
+  <a class="nav-link" href="https://santhoshkumaroff.github.io/PromptEngineering_/#workflow"><i class="fas fa-diagram-project"></i> Workflow</a>
+  <a class="nav-link" href="https://santhoshkumaroff.github.io/PromptEngineering_/#scenarios"><i class="fas fa-flask"></i> Real-World Scenarios</a>
+  <a class="nav-link" href="https://santhoshkumaroff.github.io/PromptEngineering_/#projectuse"><i class="fas fa-briefcase"></i> Use in Projects</a>
+  <a class="nav-link" href="https://santhoshkumaroff.github.io/PromptEngineering_/#golden"><i class="fas fa-trophy"></i> Golden Template</a>
+</nav>
+
+<!-- MAIN -->
+<div id="main">
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge"><i class="fas fa-robot"></i> GenAI Learning Series · 2024</div>
+    <h1 class="hero-title">
+      <span class="line1">Prompt Engineering</span>
+      <span class="grad">Notes for Freshers</span>
+    </h1>
+    <p class="hero-sub">Master the art of talking to AI. Learn how to write effective prompts, understand key techniques, and unlock the true potential of large language models — starting from zero.</p>
+    <div class="hero-cta">
+      <a class="btn-primary" href="https://santhoshkumaroff.github.io/PromptEngineering_/#what"><i class="fas fa-play"></i> Start Learning</a>
+      <a class="btn-ghost" href="https://santhoshkumaroff.github.io/PromptEngineering_/#golden"><i class="fas fa-trophy"></i> Golden Template</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">8</div><div class="stat-label">Prompting Techniques</div></div>
+      <div class="stat"><div class="stat-num">40+</div><div class="stat-label">Real Examples</div></div>
+      <div class="stat"><div class="stat-num">7</div><div class="stat-label">Best Practices</div></div>
+    </div>
+  </div>
+</section>
+<div class="sep"></div>
+
+<!-- ══ SECTION 1: WHAT IS PE ══ -->
+<section id="what">
+  <div class="section-header reveal visible">
+    <div class="section-tag"><i class="fas fa-lightbulb"></i> Foundations</div>
+    <h2 class="section-title">What is Prompt Engineering?</h2>
+    <p class="section-sub">Prompt Engineering is the practice of designing and optimizing text inputs to AI models to get the best possible outputs — it's the interface between human intent and machine intelligence.</p>
+  </div>
+
+  <div class="what-grid">
+    <div class="info-card reveal reveal-delay-1 visible">
+      <div class="info-card-icon ic-cyan"><i class="fas fa-circle-info"></i></div>
+      <h3>Definition</h3>
+      <p>Prompt Engineering is the process of crafting, structuring, and refining instructions (called "prompts") given to AI language models to control their behavior and guide the quality of their responses. Think of it as knowing exactly how to ask the right question to get the perfect answer.</p>
+    </div>
+    <div class="info-card reveal reveal-delay-2 visible">
+      <div class="info-card-icon ic-purple"><i class="fas fa-chart-line"></i></div>
+      <h3>Why It's Important in GenAI</h3>
+      <p>Without well-crafted prompts, AI models may produce vague, off-topic, or inaccurate responses. Prompt Engineering dramatically improves accuracy, relevance, and usefulness of AI outputs — making it a core skill for anyone working with LLMs like ChatGPT, Claude, or Gemini.</p>
+    </div>
+    <div class="info-card reveal reveal-delay-3 visible">
+      <div class="info-card-icon ic-green"><i class="fas fa-map-location-dot"></i></div>
+      <h3>Where It Is Used</h3>
+      <p>Chatbots &amp; virtual assistants · Content generation pipelines · Code generation tools · Customer support automation · Medical diagnosis aids · Legal document analysis · Educational tools · Search engines · Data extraction and summarization systems.</p>
+    </div>
+    <div class="info-card reveal reveal-delay-4 visible">
+      <div class="info-card-icon ic-orange"><i class="fas fa-globe"></i></div>
+      <h3>Real-World Applications</h3>
+      <p>GitHub Copilot uses prompts to generate code. Google's AI search summarizes using prompt chains. ChatGPT agents for customer support use role prompts. Medical AI uses contextual prompts to assist diagnoses. Marketing tools generate ad copy from brief structured prompts.</p>
+    </div>
+  </div>
+
+  <div class="example-prompt reveal visible" style="margin-top:40px">
+    <div class="prompt-header">
+      <div class="prompt-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span></div>
+      <span>Beginner Example</span>
+      <span>prompt.txt</span>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-label">📝 User Prompt</div>
+      <div class="prompt-text">"Summarize this article in 5 bullet points:
+[Article text here...]"</div>
+      <div class="prompt-divider"></div>
+      <div class="prompt-label">🤖 Expected AI Output</div>
+      <div class="output-text">• The article discusses the rise of electric vehicles globally.
+• Sales of EVs grew by 35% in 2023 compared to the previous year.
+• Major manufacturers like Tesla, BYD, and GM are leading the shift.
+• Charging infrastructure expansion remains a key challenge.
+• Governments worldwide are offering subsidies to accelerate adoption.</div>
+    </div>
+  </div>
+</section>
+<div class="sep"></div>
+
+<!-- ══ SECTION 2: TYPES ══ -->
+<section id="types" style="background:var(--bg);">
+  <div class="section-header reveal visible">
+    <div class="section-tag"><i class="fas fa-layer-group"></i> Core Techniques</div>
+    <h2 class="section-title">8 Types of Prompt Engineering</h2>
+    <p class="section-sub">Each prompting technique serves a unique purpose. Understanding when and how to use each one is the foundation of becoming an effective prompt engineer.</p>
+  </div>
+
+  <div class="types-grid">
+
+    <!-- 1. ZERO-SHOT -->
+    <div class="type-card tc-1 reveal visible" id="zero-shot">
+      <div class="type-card-head">
+        <span class="type-num">01</span>
+        <div>
+          <div class="type-title" style="background:linear-gradient(90deg,#00f5ff,#00bfff);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Zero-Shot Prompting</div>
+          <div class="type-subtitle">No examples needed — just ask directly</div>
+        </div>
+      </div>
+      <div class="type-body">
+        <div>
+          <div class="type-section-label">Definition</div>
+          <div class="type-text">You ask the AI to perform a task without giving it any prior examples. You rely on the model's pre-trained knowledge to understand and respond correctly. It's like asking an expert a question and trusting they already know the subject.</div>
+        </div>
+        <div>
+          <div class="type-section-label">Why We Use It</div>
+          <div class="type-text">Zero-shot prompting is the simplest and fastest approach. When tasks are straightforward or the model is already well-trained on them, you don't need to waste time writing examples — just state the task clearly.</div>
+        </div>
+        <div>
+          <div class="type-section-label">Real-Time Example</div>
+          <div class="type-text">You want to translate a greeting into French without teaching the AI what French looks like. The model already knows French from training, so no examples are needed.</div>
+        </div>
+        <div>
+          <div class="type-section-label">Sample Prompt</div>
+          <div class="code-block">
+            <div class="code-block-top"><span class="code-lang">PROMPT</span><button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button></div>
+            <div class="code-content">Translate this sentence into French:
+"Hello, how are you?"</div>
+          </div>
+        </div>
+        <div>
+          <div class="type-section-label">Example Output</div>
+          <div class="code-block" style="border-color:rgba(0,255,136,.12)">
+            <div class="code-block-top" style="background:rgba(0,255,136,.04);border-color:rgba(0,255,136,.08)"><span class="code-lang" style="color:var(--neon-green)">AI RESPONSE</span></div>
+            <div class="code-content" style="color:#7dffb8">"Bonjour, comment allez-vous ?"</div>
+          </div>
+        </div>
+        <div>
+          <div class="type-section-label">Best Use Cases</div>
+          <div class="use-cases">
+            <div class="use-case-item">Simple translation or language conversion tasks</div>
+            <div class="use-case-item">Quick factual questions and knowledge retrieval</div>
+            <div class="use-case-item">Basic classification (positive/negative sentiment)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. ONE-SHOT -->
+    <div class="type-card tc-2 reveal visible" id="one-shot">
+      <div class="type-card-head">
+        <span class="type-num">02</span>
+        <div>
+          <div class="type-title" style="background:linear-gradient(90deg,#b44fff,#7c3aed);-webkit-background-clip:text;-webkit-text-fill-color:transparent">One-Shot Prompting</div>
+          <div class="type-subtitle">Teach the AI with a single example</div>
+        </div>
+      </div>
+      <div class="type-body">
+        <div>
+          <div class="type-section-label">Definition</div>
+          <div class="type-text">You provide exactly one example to show the AI the pattern or format you expect, then ask it to perform the same kind of task with new input. It's like showing someone how to do something once and asking them to replicate it.</div>
+        </div>
+        <div>
+          <div class="type-section-label">Why We Use It</div>
+          <div class="type-text">When zero-shot doesn't give a consistent output format, one example often does the trick. It anchors the model to a specific style, tone, or structure you need without overwhelming it with multiple demonstrations.</div>
+        </div>
+        <div>
+          <div class="type-section-label">Real-Time Example</div>
+          <div class="type-text">You want the AI to write product descriptions in a specific format. You show one example of your desired output, then ask it to write descriptions for new products in the same style.</div>
+        </div>
+        <div>
+          <div class="type-section-label">Sample Prompt</div>
+          <div class="code-block">
+            <div class="code-block-top"><span class="code-lang">PROMPT</span><button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button></div>
+            <div class="code-content">Product: Wireless Headphones
+Description: "Experience crystal-clear audio with 30-hour battery life.
+Perfect for music lovers and remote workers alike."
+
+Now write a similar description for:
+Product: Smart Watch</div>
+          </div>
+        </div>
+        <div>
+          <div class="type-section-label">Example Output</div>
+          <div class="code-block" style="border-color:rgba(180,79,255,.2)">
+            <div class="code-block-top" style="background:rgba(180,79,255,.05);border-color:rgba(180,79,255,.1)"><span class="code-lang" style="color:var(--neon-purple)">AI RESPONSE</span></div>
+            <div class="code-content" style="color:#d4a8ff">"Stay connected and track your health goals with our sleek Smart Watch. Featuring real-time notifications and a 7-day battery, it's your everyday performance partner."</div>
+          </div>
+        </div>
+        <div>
+          <div class="type-section-label">Best Use Cases</div>
+          <div class="use-cases">
+            <div class="use-case-item">Product description generation in consistent format</div>
+            <div class="use-case-item">Email or message templates with a fixed structure</div>
+            <div class="use-case-item">Data transformation with a clear before/after pattern</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. FEW-SHOT -->
+    <div class="type-card tc-3 reveal visible" id="few-shot">
+      <div class="type-card-head">
+        <span class="type-num">03</span>
+        <div>
+          <div class="type-title" style="background:linear-gradient(90deg,#00ff88,#00cc6a);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Few-Shot Prompting</div>
+          <div class="type-subtitle">Multiple examples for higher accuracy</div>
+        </div>
+      </div>
+      <div class="type-body">
+        <div>
+          <div class="type-section-label">Definition</div>
+          <div class="type-text">You provide 2–5 examples of input-output pairs before asking the actual question. The AI learns the pattern from these examples and applies it to the new input. This technique dramatically improves consistency in format and quality.</div>
+        </div>
+        <div>
+          <div class="type-section-label">Why We Use It</div>
+          <div class="type-text">Few-shot prompting works well for custom classification, formatting tasks, and niche tasks where the model may not have seen many examples in training. The more examples you provide, the better the model aligns with your expectations.</div>
+        </div>
+        <div>
+          <div class="type-section-label">Real-Time Example</div>
+          <div class="type-text">You want the AI to classify customer feedback as Positive, Negative, or Neutral. You give 3 examples first, then ask it to classify new feedback in the same way.</div>
+        </div>
+        <div>
+          <div class="type-section-label">Sample Prompt</div>
+          <div class="code-block">
+            <div class="code-block-top"><span class="code-lang">PROMPT</span><button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button></div>
+            <div class="code-content">Classify each review as Positive, Negative, or Neutral:
+
+Review: "The product works great, very happy!"
+Label: Positive
+
+Review: "Delivery was late and packaging was damaged."
+Label: Negative
+
+Review: "It arrived on time. Nothing special."
+Label: Neutral
+
+Now classify:
+Review: "Battery life is excellent but the screen is dim."</div>
+          </div>
+        </div>
+        <div>
+          <div class="type-section-label">Example Output</div>
+          <div class="code-block" style="border-color:rgba(0,255,136,.2)">
+            <div class="code-block-top" style="background:rgba(0,255,136,.05);border-color:rgba(0,255,136,.1)"><span class="code-lang" style="color:var(--neon-green)">AI RESPONSE</span></div>
+            <div class="code-content" style="color:#7dffb8">Label: Neutral
+
+(The review contains both a positive aspect — battery life — and a negative aspect — screen quality — making it a balanced/neutral sentiment overall.)</div>
+          </div>
+        </div>
+        <div>
+          <div class="type-section-label">Best Use Cases</div>
+          <div class="use-cases">
+            <div class="use-case-item">Sentiment analysis and text classification</div>
+            <div class="use-case-item">Custom question-answering formats</div>
+            <div class="use-case-item">Named entity extraction with specific schema</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. CHAIN-OF-THOUGHT -->
+    <div class="type-card tc-4 reveal visible" id="cot">
+      <div class="type-card-head">
+        <span class="type-num">04</span>
+        <div>
+          <div class="type-title" style="background:linear-gradient(90deg,#ff6b35,#f59e0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Chain-of-Thought Prompting</div>
+          <div class="type-subtitle">Guide AI to think step-by-step</div>
+        </div>
+      </div>
+      <div class="type-body">
+        <div>
+          <div class="type-section-label">Definition</div>
+          <div class="type-text">Chain-of-Thought (CoT) prompting encourages the AI to reason through a problem step-by-step before giving a final answer. Instead of jumping to a conclusion, the model explains its thinking process — much like how a math student shows their work.</div>
+        </div>
+        <div>
+          <div class="type-section-label">Why We Use It</div>
+          <div class="type-text">AI models make fewer errors on complex problems when they reason through intermediate steps. CoT is especially powerful for math, logic, multi-step planning, and any task where the reasoning process matters as much as the answer.</div>
+        </div>
+        <div>
+          <div class="type-section-label">Real-Time Example</div>
+          <div class="type-text">You ask an AI to solve a word problem. Instead of just asking for the answer, you include "Let's think step by step" — this triggers the model to show its intermediate reasoning before arriving at the final answer.</div>
+        </div>
+        <div>
+          <div class="type-section-label">Sample Prompt</div>
+          <div class="code-block">
+            <div class="code-block-top"><span class="code-lang">PROMPT</span><button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button></div>
+            <div class="code-content">A store sells apples at ₹5 each and oranges at ₹8 each.
+Riya buys 4 apples and 3 oranges. How much does she pay in total?
+
+Let's think step by step.</div>
+          </div>
+        </div>
+        <div>
+          <div class="type-section-label">Example Output</div>
+          <div class="code-block" style="border-color:rgba(255,107,53,.2)">
+            <div class="code-block-top" style="background:rgba(255,107,53,.05);border-color:rgba(255,107,53,.1)"><span class="code-lang" style="color:var(--neon-orange)">AI RESPONSE (with reasoning)</span></div>
+            <div class="code-content" style="color:#ffc09b">Step 1: Cost of apples = 4 × ₹5 = ₹20
+Step 2: Cost of oranges = 3 × ₹8 = ₹24
+Step 3: Total cost = ₹20 + ₹24 = ₹44
+
+Riya pays ₹44 in total.</div>
+          </div>
+        </div>
+        <div>
+          <div class="type-section-label">Best Use Cases</div>
+          <div class="use-cases">
+            <div class="use-case-item">Math word problems and quantitative reasoning</div>
+            <div class="use-case-item">Complex logical deductions and planning tasks</div>
+            <div class="use-case-item">Debugging code by reasoning through program flow</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. ROLE-BASED -->
+    <div class="type-card tc-5 reveal visible" id="role">
+      <div class="type-card-head">
+        <span class="type-num">05</span>
+        <div>
+          <div class="type-title" style="background:linear-gradient(90deg,#ff2d78,#f43f5e);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Role-Based Prompting</div>
+          <div class="type-subtitle">Assign a persona to shape the response</div>
+        </div>
+      </div>
+      <div class="type-body">
+        <div>
+          <div class="type-section-label">Definition</div>
+          <div class="type-text">You assign the AI a specific role, job title, or persona before asking your question. The model then responds in the style, tone, and depth expected of that role — like an expert in that field. This is also called "persona prompting."</div>
+        </div>
+        <div>
+          <div class="type-section-label">Why We Use It</div>
+          <div class="type-text">Different roles produce different kinds of responses. A "senior software engineer" gives deeper technical answers than a "general assistant." Role-based prompting aligns the AI's depth, vocabulary, and tone to your specific professional need.</div>
+        </div>
+        <div>
+          <div class="type-section-label">Real-Time Example</div>
+          <div class="type-text">You're preparing for a job interview. Instead of generic advice, you ask the AI to act as a senior HR interviewer who would actually conduct the interview — making the preparation much more realistic and useful.</div>
+        </div>
+        <div>
+          <div class="type-section-label">Sample Prompt</div>
+          <div class="code-block">
+            <div class="code-block-top"><span class="code-lang">PROMPT</span><button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button></div>
+            <div class="code-content">Act as a senior HR interviewer at a top tech company.
+I am a fresher applying for a Software Engineer role.
+Ask me 5 behavioral interview questions that test
+problem-solving, teamwork, and communication skills.
+After I answer each, give me feedback on my response.</div>
+          </div>
+        </div>
+        <div>
+          <div class="type-section-label">Example Output</div>
+          <div class="code-block" style="border-color:rgba(255,45,120,.2)">
+            <div class="code-block-top" style="background:rgba(255,45,120,.05);border-color:rgba(255,45,120,.1)"><span class="code-lang" style="color:var(--neon-pink)">AI RESPONSE</span></div>
+            <div class="code-content" style="color:#ffb3cc">Q1: "Tell me about a time you had to learn a new technology quickly under pressure. What was your approach and what did you learn from the experience?"
+
+[Waiting for your answer to provide personalized feedback...]</div>
+          </div>
+        </div>
+        <div>
+          <div class="type-section-label">Best Use Cases</div>
+          <div class="use-cases">
+            <div class="use-case-item">Interview preparation with a realistic interviewer persona</div>
+            <div class="use-case-item">Getting domain-specific technical explanations</div>
+            <div class="use-case-item">Writing in a specific professional tone (lawyer, doctor, teacher)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. INSTRUCTION PROMPTING -->
+    <div class="type-card tc-6 reveal visible" id="instruction">
+      <div class="type-card-head">
+        <span class="type-num">06</span>
+        <div>
+          <div class="type-title" style="background:linear-gradient(90deg,#00f5ff,#b44fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Instruction Prompting</div>
+          <div class="type-subtitle">Give explicit commands for precise control</div>
+        </div>
+      </div>
+      <div class="type-body">
+        <div>
+          <div class="type-section-label">Definition</div>
+          <div class="type-text">Instruction prompting involves writing clear, explicit, step-by-step directives for the AI. Instead of asking a vague question, you give the AI a structured set of instructions on exactly what to do, how to do it, and in what format to respond.</div>
+        </div>
+        <div>
+          <div class="type-section-label">Why We Use It</div>
+          <div class="type-text">When you need highly specific, structured outputs — like reports, formatted tables, or structured JSON — vague prompts fail. Instruction prompting gives you tight control over the AI's behavior and output structure, reducing the need to re-prompt.</div>
+        </div>
+        <div>
+          <div class="type-section-label">Real-Time Example</div>
+          <div class="type-text">You want the AI to write a blog post, but in a very specific structure. You give it detailed instructions about word count, tone, sections to include, and even the opening sentence style.</div>
+        </div>
+        <div>
+          <div class="type-section-label">Sample Prompt</div>
+          <div class="code-block">
+            <div class="code-block-top"><span class="code-lang">PROMPT</span><button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button></div>
+            <div class="code-content">Write a short blog post with these requirements:
+1. Topic: "Benefits of drinking water daily"
+2. Length: 200–250 words
+3. Tone: Friendly and conversational
+4. Structure: Introduction, 3 key benefits, Conclusion
+5. Start with a surprising fact about water
+6. End with a call-to-action for the reader</div>
+          </div>
+        </div>
+        <div>
+          <div class="type-section-label">Example Output</div>
+          <div class="code-block" style="border-color:rgba(0,245,255,.15)">
+            <div class="code-block-top" style="background:rgba(0,245,255,.04);border-color:rgba(0,245,255,.08)"><span class="code-lang" style="color:var(--neon-cyan)">AI RESPONSE</span></div>
+            <div class="code-content" style="color:#a8d8ff">Did you know your brain is 75% water? That's just one reason staying hydrated matters more than you think. Let's explore how a simple daily habit can transform your health...
+
+[Introduction] [Benefit 1: Energy] [Benefit 2: Skin] [Benefit 3: Focus] [Conclusion + CTA]</div>
+          </div>
+        </div>
+        <div>
+          <div class="type-section-label">Best Use Cases</div>
+          <div class="use-cases">
+            <div class="use-case-item">Content creation with strict formatting requirements</div>
+            <div class="use-case-item">Generating structured data (JSON, CSV, tables)</div>
+            <div class="use-case-item">Technical documentation with specific section formats</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. CONTEXTUAL PROMPTING -->
+    <div class="type-card tc-7 reveal visible" id="contextual">
+      <div class="type-card-head">
+        <span class="type-num">07</span>
+        <div>
+          <div class="type-title" style="background:linear-gradient(90deg,#a3e635,#4ade80);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Contextual Prompting</div>
+          <div class="type-subtitle">Provide background to sharpen relevance</div>
+        </div>
+      </div>
+      <div class="type-body">
+        <div>
+          <div class="type-section-label">Definition</div>
+          <div class="type-text">Contextual prompting means providing relevant background information, data, or situational details alongside your question. The AI uses this context to generate highly tailored, accurate, and relevant responses instead of generic ones.</div>
+        </div>
+        <div>
+          <div class="type-section-label">Why We Use It</div>
+          <div class="type-text">AI models have no knowledge of your specific situation, company, or problem. By embedding context in your prompt, you narrow the model's focus and ensure its answer applies directly to your real circumstances — not a hypothetical one.</div>
+        </div>
+        <div>
+          <div class="type-section-label">Real-Time Example</div>
+          <div class="type-text">You're a startup and need marketing advice. Instead of asking "How should I market my product?", you provide your product description, target audience, budget, and competitors — the AI then gives advice that fits your exact situation.</div>
+        </div>
+        <div>
+          <div class="type-section-label">Sample Prompt</div>
+          <div class="code-block">
+            <div class="code-block-top"><span class="code-lang">PROMPT</span><button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button></div>
+            <div class="code-content">Context:
+- I run a small online bakery in Bangalore
+- My customers are mostly working professionals aged 25-40
+- My budget is ₹10,000/month for marketing
+- My main competitor is a local bakery with 5k Instagram followers
+
+Task:
+Suggest 5 specific marketing strategies to increase my
+online orders by 30% in the next 3 months.</div>
+          </div>
+        </div>
+        <div>
+          <div class="type-section-label">Example Output</div>
+          <div class="code-block" style="border-color:rgba(163,230,53,.2)">
+            <div class="code-block-top" style="background:rgba(163,230,53,.05);border-color:rgba(163,230,53,.1)"><span class="code-lang" style="color:#a3e635">AI RESPONSE</span></div>
+            <div class="code-content" style="color:#c9f08d">1. Instagram Reels (budget: ₹2000) — Post 3 short baking
+   videos per week showing behind-the-scenes process.
+2. Corporate gifting campaign — Target IT companies near
+   Whitefield for monthly office celebrations...
+[3 more tailored strategies follow]</div>
+          </div>
+        </div>
+        <div>
+          <div class="type-section-label">Best Use Cases</div>
+          <div class="use-cases">
+            <div class="use-case-item">Business strategy and decision-making tasks</div>
+            <div class="use-case-item">Personalized learning plans or recommendations</div>
+            <div class="use-case-item">Document analysis when content is pasted into prompt</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. STEP-BY-STEP -->
+    <div class="type-card tc-8 reveal visible" id="step">
+      <div class="type-card-head">
+        <span class="type-num">08</span>
+        <div>
+          <div class="type-title" style="background:linear-gradient(90deg,#fb923c,#f97316);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Step-by-Step Prompting</div>
+          <div class="type-subtitle">Break complex tasks into sequential steps</div>
+        </div>
+      </div>
+      <div class="type-body">
+        <div>
+          <div class="type-section-label">Definition</div>
+          <div class="type-text">Step-by-step prompting asks the AI to decompose a complex task into smaller, ordered sub-tasks and address each one in sequence. Unlike Chain-of-Thought (which is about internal reasoning), step-by-step is about structuring the output itself as a sequential guide or checklist.</div>
+        </div>
+        <div>
+          <div class="type-section-label">Why We Use It</div>
+          <div class="type-text">When a task is complex and multi-phase, asking for everything at once often results in an incomplete or disorganized response. Breaking it into steps forces the model to be thorough, organized, and ensures nothing is missed.</div>
+        </div>
+        <div>
+          <div class="type-section-label">Real-Time Example</div>
+          <div class="type-text">You want to build a REST API. Instead of asking "How do I build a REST API?", you ask the AI to walk you through the process step-by-step, from environment setup to deployment — giving you an actionable, learnable guide.</div>
+        </div>
+        <div>
+          <div class="type-section-label">Sample Prompt</div>
+          <div class="code-block">
+            <div class="code-block-top"><span class="code-lang">PROMPT</span><button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button></div>
+            <div class="code-content">I want to build my first REST API using Python and Flask.
+I'm a complete beginner with no prior backend experience.
+
+Please explain the process step by step, starting from:
+1. Setting up the environment
+2. Creating the project structure
+3. Writing the first API endpoint
+4. Testing the API
+5. Deploying it online
+
+Use simple language and include code examples.</div>
+          </div>
+        </div>
+        <div>
+          <div class="type-section-label">Example Output</div>
+          <div class="code-block" style="border-color:rgba(251,146,60,.2)">
+            <div class="code-block-top" style="background:rgba(251,146,60,.05);border-color:rgba(251,146,60,.1)"><span class="code-lang" style="color:#fb923c)">AI RESPONSE</span></div>
+            <div class="code-content" style="color:#fcd3a8">Step 1: Setting Up Your Environment
+Install Python 3 from python.org. Then open your
+terminal and run: pip install flask
+
+Step 2: Create Project Structure
+Create a folder called my-api/ with:
+  app.py — your main application file
+  requirements.txt — your dependencies
+[Steps 3, 4, 5 follow with code examples...]</div>
+          </div>
+        </div>
+        <div>
+          <div class="type-section-label">Best Use Cases</div>
+          <div class="use-cases">
+            <div class="use-case-item">Technical tutorials and how-to guides for beginners</div>
+            <div class="use-case-item">Project planning and workflow breakdowns</div>
+            <div class="use-case-item">Onboarding documentation and SOPs</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /types-grid -->
+</section>
+<div class="sep"></div>
+
+<!-- ══ SECTION 3: BEST PRACTICES ══ -->
+<section id="bestpractices">
+  <div class="section-header reveal visible">
+    <div class="section-tag"><i class="fas fa-star"></i> Level Up</div>
+    <h2 class="section-title">Prompt Engineering Best Practices</h2>
+    <p class="section-sub">Apply these principles to instantly improve the quality of every prompt you write. These are the habits that separate a good prompt engineer from a great one.</p>
+  </div>
+
+  <div class="bp-grid">
+    <div class="bp-card reveal visible">
+      <div class="bp-icon"><i class="fas fa-bullseye"></i></div>
+      <div>
+        <h3>Be Specific</h3>
+        <p>Vague prompts produce vague answers. State exactly what you want — the topic, format, length, tone, and audience. The more precise you are, the more targeted and useful the response will be.</p>
+        <div class="bp-check"><i class="fas fa-circle-check"></i> Specificity = better output quality</div>
+      </div>
+    </div>
+    <div class="bp-card reveal reveal-delay-1 visible">
+      <div class="bp-icon"><i class="fas fa-book-open"></i></div>
+      <div>
+        <h3>Give Context</h3>
+        <p>Always tell the AI who you are, what you're trying to accomplish, and what constraints apply. Context eliminates ambiguity and ensures the model's answer is relevant to your real situation.</p>
+        <div class="bp-check"><i class="fas fa-circle-check"></i> Context narrows the solution space</div>
+      </div>
+    </div>
+    <div class="bp-card reveal reveal-delay-2 visible">
+      <div class="bp-icon"><i class="fas fa-table-list"></i></div>
+      <div>
+        <h3>Define Output Format</h3>
+        <p>Tell the AI exactly how you want the output structured — as a list, table, JSON, paragraph, numbered steps, or markdown. This avoids reformatting work and makes the response immediately usable.</p>
+        <div class="bp-check"><i class="fas fa-circle-check"></i> Format = instant usability</div>
+      </div>
+    </div>
+    <div class="bp-card reveal reveal-delay-3 visible">
+      <div class="bp-icon"><i class="fas fa-clone"></i></div>
+      <div>
+        <h3>Use Examples</h3>
+        <p>Include one or more examples of the input-output pairs you expect. Examples are more powerful than descriptions — they show the model the exact pattern you want instead of asking it to imagine one.</p>
+        <div class="bp-check"><i class="fas fa-circle-check"></i> Examples anchor output pattern</div>
+      </div>
+    </div>
+    <div class="bp-card reveal visible">
+      <div class="bp-icon"><i class="fas fa-scissors"></i></div>
+      <div>
+        <h3>Break Complex Tasks</h3>
+        <p>If a task has many components, don't try to solve it all in one prompt. Split it into smaller sub-tasks. Feed the output of one prompt as the input to the next — this is called "prompt chaining."</p>
+        <div class="bp-check"><i class="fas fa-circle-check"></i> Decomposition improves accuracy</div>
+      </div>
+    </div>
+    <div class="bp-card reveal reveal-delay-1 visible">
+      <div class="bp-icon"><i class="fas fa-ban"></i></div>
+      <div>
+        <h3>Avoid Ambiguity</h3>
+        <p>Words like "good", "nice", "quick", or "a few" are ambiguous. Replace them with measurable, concrete terms. Instead of "write a short email", say "write an email under 100 words." Precision always wins.</p>
+        <div class="bp-check"><i class="fas fa-circle-check"></i> Precision prevents misinterpretation</div>
+      </div>
+    </div>
+    <div class="bp-card reveal reveal-delay-2 visible">
+      <div class="bp-icon"><i class="fas fa-rotate"></i></div>
+      <div>
+        <h3>Iterate Your Prompts</h3>
+        <p>Prompt engineering is not a one-shot process. If the first response isn't perfect, refine your prompt — add more constraints, change the role, restructure instructions, or add an example. Iteration is the key to mastery.</p>
+        <div class="bp-check"><i class="fas fa-circle-check"></i> Refinement is the real skill</div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="sep"></div>
+
+<!-- ══ SECTION 4: MISTAKES ══ -->
+<section id="mistakes" style="background:var(--bg);">
+  <div class="section-header reveal visible">
+    <div class="section-tag"><i class="fas fa-triangle-exclamation"></i> Watch Out</div>
+    <h2 class="section-title">Common Mistakes Beginners Make</h2>
+    <p class="section-sub">Avoiding these pitfalls will save you hours of re-prompting and frustration. Study each one carefully — beginners make these mistakes constantly.</p>
+  </div>
+
+  <div class="mistake-grid">
+    <div class="mistake-card reveal visible">
+      <div class="mistake-icon">🌫️</div>
+      <h3>Way Too Vague</h3>
+      <p>Asking incredibly broad questions without any direction produces generic, shallow responses that aren't useful for any real task.</p>
+      <div class="mistake-example">
+        <div class="mistake-example-label">❌ Bad Prompt</div>
+        "Tell me about technology."
+      </div>
+    </div>
+    <div class="mistake-card reveal reveal-delay-1 visible">
+      <div class="mistake-icon">📦</div>
+      <h3>Information Overload</h3>
+      <p>Dumping an extremely long, unstructured wall of text confuses the AI about what's actually important and what the primary task is.</p>
+      <div class="mistake-example">
+        <div class="mistake-example-label">❌ Bad Prompt</div>
+        [5 paragraphs of background] "...so what do you think I should do?"
+      </div>
+    </div>
+    <div class="mistake-card reveal reveal-delay-2 visible">
+      <div class="mistake-icon">🎲</div>
+      <h3>No Output Format</h3>
+      <p>Without specifying format, the AI decides for you — and you may get a long essay when you needed a table, or vice versa. Always define what you want the output to look like.</p>
+      <div class="mistake-example">
+        <div class="mistake-example-label">❌ Bad Prompt</div>
+        "Compare Python and JavaScript."
+        <br>
+        <span style="color:var(--neon-green);font-size:11px">✅ Better: "Compare Python and JavaScript in a 5-row table with columns: Feature, Python, JavaScript"</span>
+      </div>
+    </div>
+    <div class="mistake-card reveal reveal-delay-3 visible">
+      <div class="mistake-icon">⚡</div>
+      <h3>Conflicting Instructions</h3>
+      <p>Giving contradictory requirements (e.g., "be brief but include everything") confuses the model and results in an inconsistent output that satisfies neither requirement.</p>
+      <div class="mistake-example">
+        <div class="mistake-example-label">❌ Bad Prompt</div>
+        "Write a very short and extremely detailed comprehensive guide."
+      </div>
+    </div>
+    <div class="mistake-card reveal visible">
+      <div class="mistake-icon">🕳️</div>
+      <h3>Missing Context</h3>
+      <p>Asking a question that assumes the AI knows your background, project, or situation without providing any details. The AI has no memory of who you are or what you're building.</p>
+      <div class="mistake-example">
+        <div class="mistake-example-label">❌ Bad Prompt</div>
+        "Fix the bug in my code."
+        <br>
+        <span style="color:var(--neon-green);font-size:11px">✅ Better: Paste the code + describe the error + explain what it should do</span>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="sep"></div>
+
+<!-- ══ SECTION 5: WORKFLOW ══ -->
+<section id="workflow">
+  <div class="section-header reveal visible">
+    <div class="section-tag"><i class="fas fa-diagram-project"></i> Process</div>
+    <h2 class="section-title">Prompt Engineering Workflow</h2>
+    <p class="section-sub">A great prompt doesn't happen in isolation. Follow this proven 5-step workflow every time you work with AI to get consistently excellent results.</p>
+  </div>
+
+  <div class="workflow-wrap reveal visible">
+    <div class="wf-step wf1" style="animation-delay:.1s">
+      <div class="wf-num">STEP 01</div>
+      <div class="wf-icon"><i class="fas fa-keyboard"></i></div>
+      <div class="wf-title">User Input</div>
+      <div class="wf-desc">Define your goal, constraints, and what a perfect output looks like.</div>
+    </div>
+    <div class="wf-arrow"><i class="fas fa-chevron-right"></i></div>
+    <div class="wf-step wf2" style="animation-delay:.2s">
+      <div class="wf-num">STEP 02</div>
+      <div class="wf-icon"><i class="fas fa-pen-ruler"></i></div>
+      <div class="wf-title">Prompt Design</div>
+      <div class="wf-desc">Choose a technique, add context, set role, define output format.</div>
+    </div>
+    <div class="wf-arrow"><i class="fas fa-chevron-right"></i></div>
+    <div class="wf-step wf3" style="animation-delay:.3s">
+      <div class="wf-num">STEP 03</div>
+      <div class="wf-icon"><i class="fas fa-microchip"></i></div>
+      <div class="wf-title">AI Processing</div>
+      <div class="wf-desc">The model tokenizes, reasons, and generates output from your prompt.</div>
+    </div>
+    <div class="wf-arrow"><i class="fas fa-chevron-right"></i></div>
+    <div class="wf-step wf4" style="animation-delay:.4s">
+      <div class="wf-num">STEP 04</div>
+      <div class="wf-icon"><i class="fas fa-comment-dots"></i></div>
+      <div class="wf-title">Response Generation</div>
+      <div class="wf-desc">AI produces output. Evaluate accuracy, format, and relevance.</div>
+    </div>
+    <div class="wf-arrow"><i class="fas fa-chevron-right"></i></div>
+    <div class="wf-step wf5" style="animation-delay:.5s">
+      <div class="wf-num">STEP 05</div>
+      <div class="wf-icon"><i class="fas fa-arrows-rotate"></i></div>
+      <div class="wf-title">Refinement</div>
+      <div class="wf-desc">Iterate and adjust the prompt until output meets your standards.</div>
+    </div>
+  </div>
+</section>
+<div class="sep"></div>
+
+<!-- ══ SECTION 6: REAL-WORLD SCENARIOS ══ -->
+<section id="scenarios">
+  <div class="section-header reveal visible">
+    <div class="section-tag"><i class="fas fa-flask"></i> Real-World Practice</div>
+    <h2 class="section-title">5 Real-Time Scenario Examples</h2>
+    <p class="section-sub">See exactly how prompt engineering is applied across 5 real industries — with full prompts, expected outputs, and which technique is being used. Click any scenario to expand it.</p>
+  </div>
+
+  <!-- TAB FILTERS -->
+  <div class="scenario-tabs reveal visible">
+    <button class="stab active" onclick="filterScenario('all',this)">All Scenarios</button>
+    <button class="stab" onclick="filterScenario('tech',this)">Tech / Dev</button>
+    <button class="stab" onclick="filterScenario('hr',this)">HR / Hiring</button>
+    <button class="stab" onclick="filterScenario('ecom',this)">E-Commerce</button>
+    <button class="stab" onclick="filterScenario('edu',this)">Education</button>
+    <button class="stab" onclick="filterScenario('health',this)">Healthcare</button>
+  </div>
+
+  <!-- SCENARIO 1: TECH -->
+  <div class="scenario-card reveal visible" data-cat="tech" id="sc1">
+    <div class="sc-head" onclick="toggleScenario('sc1')">
+      <span class="sc-num">01</span>
+      <span class="sc-title">AI-Powered Code Review Assistant for a Dev Team</span>
+      <span class="sc-industry">Tech / Dev</span>
+      <i class="fas fa-chevron-right sc-arrow"></i>
+    </div>
+    <div class="sc-body">
+      <div class="sc-grid">
+        <div class="sc-box">
+          <div class="sc-box-label">🏢 Real Scenario</div>
+          <div class="sc-box-text">A startup has a team of 5 junior developers. Their senior engineer wants to use AI to review code PRs (Pull Requests) automatically before human review — catching bugs, bad practices, and suggesting improvements.</div>
+        </div>
+        <div class="sc-box">
+          <div class="sc-box-label">🎯 Business Goal</div>
+          <div class="sc-box-text">Reduce review time by 60%, catch common bugs early, enforce coding standards, and help juniors learn best practices — without burning out the senior engineer with repetitive reviews.</div>
+        </div>
+      </div>
+
+      <div class="sc-box-label" style="margin-bottom:8px">📝 Prompt Used (Role-Based + Instruction Prompting)</div>
+      <div class="sc-prompt">Act as a senior software engineer with 10 years of experience in Python and REST APIs.
+
+Review the following Python function and provide feedback on:
+1. Bugs or logic errors
+2. Security vulnerabilities (e.g. SQL injection, unvalidated inputs)
+3. Performance issues
+4. Code readability and naming conventions
+5. Suggested improvements with corrected code
+
+Format your response as:
+- [ISSUE TYPE]: Description of the problem
+- [LINE]: Line number affected
+- [FIX]: Corrected code snippet
+
+Code to review:
+```python
+def get_user(user_id):
+    query = "SELECT * FROM users WHERE id = " + user_id
+    result = db.execute(query)
+    return result
+```</div>
+
+      <div class="sc-box-label" style="margin-bottom:8px">🤖 AI Output</div>
+      <div class="sc-output">- [ISSUE TYPE]: Critical Security Vulnerability — SQL Injection
+- [LINE]: Line 2
+- [FIX]: Use parameterized queries:
+  query = "SELECT * FROM users WHERE id = ?"
+  result = db.execute(query, (user_id,))
+
+- [ISSUE TYPE]: Missing Input Validation
+- [LINE]: Line 1
+- [FIX]: Validate that user_id is an integer before use:
+  if not isinstance(user_id, int): raise ValueError("Invalid user_id")
+
+- [ISSUE TYPE]: Overly broad SELECT *
+- [LINE]: Line 2
+- [FIX]: Specify required columns to reduce data exposure and improve performance.</div>
+
+      <div class="sc-tag-row">
+        <span class="sc-tag type-tag">Role-Based Prompting</span>
+        <span class="sc-tag type-tag">Instruction Prompting</span>
+        <span class="sc-tag">Python</span>
+        <span class="sc-tag">Code Review</span>
+        <span class="sc-tag">Security</span>
+      </div>
+
+      <div class="sc-box" style="margin-top:14px;border-color:rgba(0,255,136,.12);background:rgba(0,255,136,.03)">
+        <div class="sc-box-label" style="color:var(--neon-green)">✅ Why This Works in a Real Project</div>
+        <div class="sc-box-text">By assigning a senior engineer role + giving structured instructions with numbered points and a fixed output format, the AI consistently returns actionable, formatted reviews — not vague suggestions. This prompt can be integrated into a GitHub Actions CI pipeline to auto-comment on PRs.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENARIO 2: HR -->
+  <div class="scenario-card reveal visible" data-cat="hr" id="sc2">
+    <div class="sc-head" onclick="toggleScenario('sc2')">
+      <span class="sc-num">02</span>
+      <span class="sc-title">Automated Resume Screening System for an HR Team</span>
+      <span class="sc-industry">HR / Hiring</span>
+      <i class="fas fa-chevron-right sc-arrow"></i>
+    </div>
+    <div class="sc-body">
+      <div class="sc-grid">
+        <div class="sc-box">
+          <div class="sc-box-label">🏢 Real Scenario</div>
+          <div class="sc-box-text">An HR team at a mid-size company receives 300+ resumes per week for software engineering roles. Manually reviewing each one takes 3–4 days. They want AI to do initial screening and shortlisting.</div>
+        </div>
+        <div class="sc-box">
+          <div class="sc-box-label">🎯 Business Goal</div>
+          <div class="sc-box-text">Shortlist top 20 candidates from 300 applications based on skills, experience, and job requirements — in minutes instead of days. Eliminate bias and ensure consistency in evaluation criteria.</div>
+        </div>
+      </div>
+
+      <div class="sc-box-label" style="margin-bottom:8px">📝 Prompt Used (Few-Shot + Contextual Prompting)</div>
+      <div class="sc-prompt">You are an expert HR screener for a software company. Evaluate the resume below against our job requirements and score it from 1–10.
+
+Job Requirements:
+- Role: Backend Developer (Python, 2+ years)
+- Must have: REST API, SQL, Git
+- Nice to have: Docker, AWS, FastAPI
+- Soft skills: team player, communication
+
+Scoring Guide (Few-Shot Examples):
+Resume A: Python 3yr, FastAPI, Docker, AWS, open-source contributor → Score: 9/10
+Resume B: Python 1yr, basic SQL, no API experience → Score: 4/10
+Resume C: Python 2yr, REST API, PostgreSQL, Git, team projects → Score: 7/10
+
+Now evaluate this resume:
+[Candidate: Arjun Sharma]
+- 2.5 years Python developer at Infosys
+- Built REST APIs using Flask and FastAPI
+- Used PostgreSQL and Redis daily
+- Familiar with Docker (personal projects)
+- GitHub: 3 open-source contributions
+- B.Tech CSE, VIT University 2021
+
+Respond in this format:
+Score: X/10
+Strengths: [bullet list]
+Gaps: [bullet list]
+Decision: Shortlist / Hold / Reject
+Reason: [1–2 sentences]</div>
+
+      <div class="sc-box-label" style="margin-bottom:8px">🤖 AI Output</div>
+      <div class="sc-output">Score: 8/10
+
+Strengths:
+• 2.5 years Python experience (exceeds 2yr minimum)
+• Direct REST API experience using FastAPI (preferred stack)
+• PostgreSQL + Redis shows strong database skills
+• Docker familiarity adds value
+• Open-source contributions signal initiative and code quality
+
+Gaps:
+• No AWS/cloud experience listed
+• Redis mentioned but not SQL explicitly (assumed from PostgreSQL)
+
+Decision: Shortlist
+Reason: Arjun meets all must-have requirements and shows strong alignment with the preferred stack. Recommend scheduling a technical screening round.</div>
+
+      <div class="sc-tag-row">
+        <span class="sc-tag type-tag">Few-Shot Prompting</span>
+        <span class="sc-tag type-tag">Contextual Prompting</span>
+        <span class="sc-tag">HR Automation</span>
+        <span class="sc-tag">Recruitment</span>
+        <span class="sc-tag">Scoring</span>
+      </div>
+
+      <div class="sc-box" style="margin-top:14px;border-color:rgba(0,255,136,.12);background:rgba(0,255,136,.03)">
+        <div class="sc-box-label" style="color:var(--neon-green)">✅ Why This Works in a Real Project</div>
+        <div class="sc-box-text">Few-shot examples calibrate the AI's scoring scale. The fixed output format (Score / Strengths / Gaps / Decision) makes it easy to build a dashboard that reads AI responses and auto-populates a shortlist spreadsheet. Companies like Unilever and HireVue already use AI screening built on similar prompting patterns.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENARIO 3: E-COMMERCE -->
+  <div class="scenario-card reveal visible" data-cat="ecom" id="sc3">
+    <div class="sc-head" onclick="toggleScenario('sc3')">
+      <span class="sc-num">03</span>
+      <span class="sc-title">Dynamic Product Description Generator for an Online Store</span>
+      <span class="sc-industry">E-Commerce</span>
+      <i class="fas fa-chevron-right sc-arrow"></i>
+    </div>
+    <div class="sc-body">
+      <div class="sc-grid">
+        <div class="sc-box">
+          <div class="sc-box-label">🏢 Real Scenario</div>
+          <div class="sc-box-text">A fashion e-commerce startup has 2,000 new products every season. Writing unique, SEO-optimized product descriptions manually for each item takes their 3-person content team 6 weeks per season.</div>
+        </div>
+        <div class="sc-box">
+          <div class="sc-box-label">🎯 Business Goal</div>
+          <div class="sc-box-text">Generate 2,000 unique, engaging, SEO-ready product descriptions in 2–3 days instead of 6 weeks. Maintain consistent brand voice. Improve click-through rate with compelling copy that includes target keywords naturally.</div>
+        </div>
+      </div>
+
+      <div class="sc-box-label" style="margin-bottom:8px">📝 Prompt Used (Instruction + One-Shot Prompting)</div>
+      <div class="sc-prompt">You are a professional e-commerce copywriter specializing in fashion retail. Write a product description for the item below.
+
+Requirements:
+- Length: 80–100 words
+- Tone: Aspirational, warm, and modern
+- Include the SEO keyword naturally (do not force it)
+- Structure: 1 hook sentence → 2 feature sentences → 1 CTA sentence
+- Avoid generic phrases like "high quality" or "perfect for everyone"
+
+Example output for reference:
+Product: White Linen Shirt | SEO Keyword: "breathable linen shirt"
+Output: "Step into effortless summer style with our classic white linen shirt. Crafted from 100% natural linen, it keeps you cool and wrinkle-resistant through long days. The relaxed fit and subtle texture make it perfect for beach brunches or city evenings. Yours in sizes XS–3XL — dress it up or down, always with ease."
+
+Now write for:
+Product: Navy Blue Chinos | SEO Keyword: "slim-fit chinos for men"
+Material: Stretch cotton blend, 4-pocket design
+Target Customer: Urban professional men, 25–35</div>
+
+      <div class="sc-box-label" style="margin-bottom:8px">🤖 AI Output</div>
+      <div class="sc-output">"Redefine your work-to-weekend wardrobe with our Navy Blue slim-fit chinos for men. Made from a premium stretch cotton blend, they move with you through back-to-back meetings and evening hangouts without losing their sharp silhouette. Four functional pockets and a refined navy tone mean you're always ready — pair with a white tee or a crisp oxford shirt. Available in sizes 28–40. Look sharp, live easy."</div>
+
+      <div class="sc-tag-row">
+        <span class="sc-tag type-tag">One-Shot Prompting</span>
+        <span class="sc-tag type-tag">Instruction Prompting</span>
+        <span class="sc-tag type-tag">Role-Based Prompting</span>
+        <span class="sc-tag">SEO</span>
+        <span class="sc-tag">Content Generation</span>
+        <span class="sc-tag">E-Commerce</span>
+      </div>
+
+      <div class="sc-box" style="margin-top:14px;border-color:rgba(0,255,136,.12);background:rgba(0,255,136,.03)">
+        <div class="sc-box-label" style="color:var(--neon-green)">✅ Why This Works in a Real Project</div>
+        <div class="sc-box-text">One example anchors the AI to the exact brand tone and structure. Word count constraints ensure consistency. This prompt can be fed into a Python script that reads a product CSV, calls the OpenAI/Claude API for each row, and writes descriptions back — processing 2,000 products overnight at near-zero cost.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENARIO 4: EDUCATION -->
+  <div class="scenario-card reveal visible" data-cat="edu" id="sc4">
+    <div class="sc-head" onclick="toggleScenario('sc4')">
+      <span class="sc-num">04</span>
+      <span class="sc-title">Personalized Tutor Chatbot for a Learning Platform</span>
+      <span class="sc-industry">Education</span>
+      <i class="fas fa-chevron-right sc-arrow"></i>
+    </div>
+    <div class="sc-body">
+      <div class="sc-grid">
+        <div class="sc-box">
+          <div class="sc-box-label">🏢 Real Scenario</div>
+          <div class="sc-box-text">An EdTech startup builds a math tutoring app for Class 8–10 students. Instead of one generic chatbot, they want the AI to adapt its explanation depth based on the student's stated level — beginner, intermediate, or advanced.</div>
+        </div>
+        <div class="sc-box">
+          <div class="sc-box-label">🎯 Business Goal</div>
+          <div class="sc-box-text">Give each student a personalized learning experience. A beginner should get a simple analogy-based explanation; an advanced student should get the formula derivation and edge cases — all from the same topic, same AI, different prompt context.</div>
+        </div>
+      </div>
+
+      <div class="sc-box-label" style="margin-bottom:8px">📝 Prompt Used (Role-Based + Contextual + Chain-of-Thought)</div>
+      <div class="sc-prompt">You are a friendly, patient math tutor for school students. Adapt your explanation strictly to the student's level.
+
+Student Profile:
+- Name: Priya
+- Grade: 9th Standard
+- Level: Beginner
+- Topic: Quadratic Equations
+- Priya's question: "What is a quadratic equation? I don't understand it at all."
+
+Instructions:
+- Do NOT use complex math symbols in the first explanation
+- Use a simple real-life analogy first
+- Then slowly introduce the formula
+- Show one worked example step-by-step using "Let's think through this together:"
+- End with one practice problem at her level
+- Tone: Warm, encouraging, never condescending</div>
+
+      <div class="sc-box-label" style="margin-bottom:8px">🤖 AI Output</div>
+      <div class="sc-output">Hi Priya! Great question — let's make this super easy. 😊
+
+Imagine you're trying to find out what number, when multiplied by itself, gives you 9. That mystery number is what algebra helps us find. A quadratic equation is just a fancier version of this idea — where we work with a number squared (like x²).
+
+The basic form looks like this: ax² + bx + c = 0
+
+Let's think through this together:
+Say the equation is x² - 5x + 6 = 0
+Step 1: We need two numbers that multiply to 6 and add to -5. That's -2 and -3.
+Step 2: So we write: (x - 2)(x - 3) = 0
+Step 3: Either x = 2 or x = 3. Both are answers! ✅
+
+Your turn: Try solving x² - 7x + 10 = 0. Hint: Think of two numbers that multiply to 10.</div>
+
+      <div class="sc-tag-row">
+        <span class="sc-tag type-tag">Role-Based Prompting</span>
+        <span class="sc-tag type-tag">Contextual Prompting</span>
+        <span class="sc-tag type-tag">Chain-of-Thought</span>
+        <span class="sc-tag">EdTech</span>
+        <span class="sc-tag">Adaptive Learning</span>
+      </div>
+
+      <div class="sc-box" style="margin-top:14px;border-color:rgba(0,255,136,.12);background:rgba(0,255,136,.03)">
+        <div class="sc-box-label" style="color:var(--neon-green)">✅ Why This Works in a Real Project</div>
+        <div class="sc-box-text">The student's level, name, and grade are injected dynamically from the app's user database. Changing "Beginner" to "Advanced" in the context instantly changes the entire response style. This is how platforms like Khan Academy's Khanmigo and Duolingo's AI tutor are architecturally designed — same model, context-driven personalization.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENARIO 5: HEALTHCARE -->
+  <div class="scenario-card reveal visible" data-cat="health" id="sc5">
+    <div class="sc-head" onclick="toggleScenario('sc5')">
+      <span class="sc-num">05</span>
+      <span class="sc-title">Patient Symptom Summarizer for a Hospital's Digital System</span>
+      <span class="sc-industry">Healthcare</span>
+      <i class="fas fa-chevron-right sc-arrow"></i>
+    </div>
+    <div class="sc-body">
+      <div class="sc-grid">
+        <div class="sc-box">
+          <div class="sc-box-label">🏢 Real Scenario</div>
+          <div class="sc-box-text">A hospital's digital check-in system collects free-text symptom descriptions from patients in a chatbot interface. Before the doctor sees the patient, the system needs to produce a concise, structured clinical summary from the unstructured patient input.</div>
+        </div>
+        <div class="sc-box">
+          <div class="sc-box-label">🎯 Business Goal</div>
+          <div class="sc-box-text">Save doctors 3–5 minutes per patient (adds up to 1–2 hours/day) by auto-generating a structured clinical summary. Flag urgency levels. Identify key symptoms for triage. Reduce errors from misread handwritten notes.</div>
+        </div>
+      </div>
+
+      <div class="sc-box-label" style="margin-bottom:8px">📝 Prompt Used (Instruction + Step-by-Step + Contextual)</div>
+      <div class="sc-prompt">You are a clinical documentation assistant at a hospital. Your role is to convert a patient's free-text symptom description into a structured pre-consultation medical summary for the attending doctor.
+
+Important rules:
+- Do NOT diagnose the patient
+- Do NOT recommend medications
+- Only organize and summarize what the patient reported
+- Flag urgency as: LOW / MEDIUM / HIGH based on symptom severity indicators
+- Use standard clinical language where appropriate
+
+Patient Input (verbatim):
+"I've been having really bad chest pain since this morning, on the left side. It gets worse when I breathe deeply or lie down. I also feel a bit short of breath and my heart felt like it was racing for about 10 minutes around noon. I don't have fever but I feel very tired. I'm 45 years old and I have high blood pressure, I take amlodipine 5mg daily."
+
+Generate a structured summary in this format:
+1. Chief Complaint
+2. Symptom Details (onset, location, character, severity, aggravating/relieving factors)
+3. Associated Symptoms
+4. Relevant Medical History &amp; Medications
+5. Urgency Flag with brief rationale</div>
+
+      <div class="sc-box-label" style="margin-bottom:8px">🤖 AI Output</div>
+      <div class="sc-output">1. Chief Complaint: Left-sided chest pain, onset this morning
+
+2. Symptom Details:
+   • Onset: Acute, started this morning
+   • Location: Left chest
+   • Character: Not specified (pressure vs sharp — clarify with patient)
+   • Aggravating factors: Deep breathing, supine position
+   • Relieving factors: Not reported
+
+3. Associated Symptoms:
+   • Dyspnea (shortness of breath)
+   • Palpitations (~10 min episode at 12:00 PM)
+   • Fatigue (generalized)
+   • No fever reported
+
+4. Medical History &amp; Medications:
+   • Known hypertension
+   • Current medication: Amlodipine 5mg/day
+
+5. ⚠️ Urgency Flag: HIGH
+   Rationale: Left-sided chest pain with dyspnea and palpitations in a 45-year-old hypertensive patient warrants immediate cardiac evaluation to rule out ACS or arrhythmia.</div>
+
+      <div class="sc-tag-row">
+        <span class="sc-tag type-tag">Instruction Prompting</span>
+        <span class="sc-tag type-tag">Step-by-Step Prompting</span>
+        <span class="sc-tag type-tag">Contextual Prompting</span>
+        <span class="sc-tag">Healthcare</span>
+        <span class="sc-tag">Clinical NLP</span>
+        <span class="sc-tag">Triage</span>
+      </div>
+
+      <div class="sc-box" style="margin-top:14px;border-color:rgba(0,255,136,.12);background:rgba(0,255,136,.03)">
+        <div class="sc-box-label" style="color:var(--neon-green)">✅ Why This Works in a Real Project</div>
+        <div class="sc-box-text">Strict guardrails ("do NOT diagnose") keep the AI within safe, legal boundaries. The structured output format integrates directly into the hospital's EMR (Electronic Medical Record) system via API. Systems like this are used by companies including Nuance DAX, Suki AI, and Abridge in real clinical environments today.</div>
+      </div>
+    </div>
+  </div>
+
+</section>
+<div class="sep"></div>
+
+<!-- ══ SECTION 7: WHERE TO USE IN REAL PROJECTS ══ -->
+<section id="projectuse" style="background:var(--bg);">
+  <div class="section-header reveal visible">
+    <div class="section-tag"><i class="fas fa-briefcase"></i> Project Integration</div>
+    <h2 class="section-title">Where to Use Prompt Engineering in Real Projects</h2>
+    <p class="section-sub">Every prompting technique maps to specific real-world project contexts. This guide tells you exactly which technique to pick — and where to plug it into your product or workflow.</p>
+  </div>
+
+  <div class="pu-grid">
+
+    <div class="pu-card pu-c1 reveal">
+      <div class="pu-icon-row">
+        <div class="pu-icon"><i class="fas fa-robot"></i></div>
+        <div>
+          <h3>Chatbots &amp; Virtual Assistants</h3>
+          <div class="pu-domain">// customer-support · internal-tools</div>
+        </div>
+      </div>
+      <div class="pu-desc">Every conversational AI product relies on prompt engineering to define the bot's personality, scope, and response quality. The prompt is the "soul" of the chatbot — it determines how it speaks, what it knows, and what it refuses to answer.</div>
+      <div class="pu-techniques">
+        <span class="pu-tech">Role-Based</span>
+        <span class="pu-tech">Contextual</span>
+        <span class="pu-tech">Instruction</span>
+      </div>
+      <div class="pu-examples">
+        <div class="pu-example"><b>Customer support bot</b> — role-based prompt defines the agent as "a helpful Zomato support rep" with access to order context injected per session</div>
+        <div class="pu-example"><b>HR helpdesk bot</b> — contextual prompt injects company policy docs so the bot answers questions about leave, payroll, and benefits accurately</div>
+        <div class="pu-example"><b>Sales qualification bot</b> — few-shot prompt trains the bot to identify high-intent leads based on conversation patterns</div>
+      </div>
+    </div>
+
+    <div class="pu-card pu-c2 reveal reveal-delay-1">
+      <div class="pu-icon-row">
+        <div class="pu-icon"><i class="fas fa-code"></i></div>
+        <div>
+          <h3>AI-Assisted Development Tools</h3>
+          <div class="pu-domain">// IDE plugins · CI/CD pipelines</div>
+        </div>
+      </div>
+      <div class="pu-desc">Code generation, review, debugging, and documentation are already being automated using prompt engineering in dev tools. From GitHub Copilot to internal scripts, developers use structured prompts to make AI a reliable coding partner.</div>
+      <div class="pu-techniques">
+        <span class="pu-tech">Role-Based</span>
+        <span class="pu-tech">Chain-of-Thought</span>
+        <span class="pu-tech">Instruction</span>
+      </div>
+      <div class="pu-examples">
+        <div class="pu-example"><b>PR code reviewer</b> — instruction prompt with output format feeds into GitHub Actions to auto-comment on pull requests</div>
+        <div class="pu-example"><b>Bug explainer</b> — chain-of-thought prompt asks AI to reason through error messages step by step before suggesting a fix</div>
+        <div class="pu-example"><b>Auto-docstring generator</b> — zero-shot prompt generates Python docstrings for every function in a codebase during a CI run</div>
+      </div>
+    </div>
+
+    <div class="pu-card pu-c3 reveal reveal-delay-2">
+      <div class="pu-icon-row">
+        <div class="pu-icon"><i class="fas fa-pen-nib"></i></div>
+        <div>
+          <h3>Content Generation Pipelines</h3>
+          <div class="pu-domain">// marketing · SEO · social media</div>
+        </div>
+      </div>
+      <div class="pu-desc">Marketing teams use prompt engineering to produce blog posts, ad copy, social media captions, email campaigns, and product descriptions at scale — maintaining brand voice without hiring 20 copywriters.</div>
+      <div class="pu-techniques">
+        <span class="pu-tech">One-Shot</span>
+        <span class="pu-tech">Instruction</span>
+        <span class="pu-tech">Contextual</span>
+      </div>
+      <div class="pu-examples">
+        <div class="pu-example"><b>SEO blog factory</b> — one-shot prompt with a reference article generates 50 blog drafts per day from a topic list CSV</div>
+        <div class="pu-example"><b>Ad copy A/B variants</b> — instruction prompt generates 5 variations of the same ad with different emotional hooks for testing</div>
+        <div class="pu-example"><b>Email campaign writer</b> — contextual prompt injects customer segment data to personalize email subject lines and body copy</div>
+      </div>
+    </div>
+
+    <div class="pu-card pu-c4 reveal">
+      <div class="pu-icon-row">
+        <div class="pu-icon"><i class="fas fa-magnifying-glass-chart"></i></div>
+        <div>
+          <h3>Data Analysis &amp; Reporting</h3>
+          <div class="pu-domain">// analytics · BI tools · dashboards</div>
+        </div>
+      </div>
+      <div class="pu-desc">Analysts use prompt engineering to extract insights from raw data, generate executive summaries from reports, classify survey responses, and build natural-language interfaces for dashboards — without writing complex SQL or Python every time.</div>
+      <div class="pu-techniques">
+        <span class="pu-tech">Chain-of-Thought</span>
+        <span class="pu-tech">Few-Shot</span>
+        <span class="pu-tech">Step-by-Step</span>
+      </div>
+      <div class="pu-examples">
+        <div class="pu-example"><b>Monthly report summarizer</b> — step-by-step prompt turns 20-page financial reports into a 300-word executive brief automatically</div>
+        <div class="pu-example"><b>Survey classifier</b> — few-shot prompt categorizes 1,000 open-text customer responses into themes for NPS analysis</div>
+        <div class="pu-example"><b>SQL query generator</b> — chain-of-thought prompt reasons through a business question ("which regions underperformed?") to produce correct SQL</div>
+      </div>
+    </div>
+
+    <div class="pu-card pu-c5 reveal reveal-delay-1">
+      <div class="pu-icon-row">
+        <div class="pu-icon"><i class="fas fa-graduation-cap"></i></div>
+        <div>
+          <h3>EdTech &amp; Learning Platforms</h3>
+          <div class="pu-domain">// tutoring apps · LMS · assessments</div>
+        </div>
+      </div>
+      <div class="pu-desc">Education platforms use prompt engineering to build adaptive tutors, generate practice questions, provide instant feedback, and create personalized learning paths — making quality education accessible at any scale.</div>
+      <div class="pu-techniques">
+        <span class="pu-tech">Role-Based</span>
+        <span class="pu-tech">Contextual</span>
+        <span class="pu-tech">Chain-of-Thought</span>
+      </div>
+      <div class="pu-examples">
+        <div class="pu-example"><b>Adaptive tutor</b> — contextual prompt injects student's current level and past mistakes so explanations adapt automatically</div>
+        <div class="pu-example"><b>MCQ generator</b> — instruction prompt generates 20 test questions with answer keys from any uploaded chapter or topic</div>
+        <div class="pu-example"><b>Essay feedback tool</b> — role-based prompt ("act as a CBSE exam evaluator") scores student essays with specific, rubric-aligned comments</div>
+      </div>
+    </div>
+
+    <div class="pu-card pu-c6 reveal reveal-delay-2">
+      <div class="pu-icon-row">
+        <div class="pu-icon"><i class="fas fa-file-contract"></i></div>
+        <div>
+          <h3>Legal &amp; Document Intelligence</h3>
+          <div class="pu-domain">// contract review · compliance · legal tech</div>
+        </div>
+      </div>
+      <div class="pu-desc">Legal teams and compliance departments use prompt engineering to review contracts, extract key clauses, flag risks, summarize dense legal documents, and check policy compliance — reducing hours of manual reading to minutes.</div>
+      <div class="pu-techniques">
+        <span class="pu-tech">Instruction</span>
+        <span class="pu-tech">Contextual</span>
+        <span class="pu-tech">Few-Shot</span>
+      </div>
+      <div class="pu-examples">
+        <div class="pu-example"><b>Contract clause extractor</b> — instruction prompt identifies payment terms, termination clauses, and liability caps from uploaded PDFs</div>
+        <div class="pu-example"><b>Risk flagging system</b> — few-shot prompt trained on sample risky clauses identifies similar patterns in new contracts</div>
+        <div class="pu-example"><b>Policy compliance checker</b> — contextual prompt injects company policy docs to check whether a new vendor agreement violates internal rules</div>
+      </div>
+    </div>
+
+    <div class="pu-card pu-c7 reveal">
+      <div class="pu-icon-row">
+        <div class="pu-icon"><i class="fas fa-heart-pulse"></i></div>
+        <div>
+          <h3>Healthcare &amp; Clinical Tools</h3>
+          <div class="pu-domain">// EMR systems · triage · patient care</div>
+        </div>
+      </div>
+      <div class="pu-desc">Healthcare AI applications are among the most sensitive — and most impactful. Prompt engineering is used to build clinical summarizers, triage assistants, patient-facing symptom checkers, and medical documentation tools that assist (not replace) doctors.</div>
+      <div class="pu-techniques">
+        <span class="pu-tech">Instruction</span>
+        <span class="pu-tech">Step-by-Step</span>
+        <span class="pu-tech">Role-Based</span>
+      </div>
+      <div class="pu-examples">
+        <div class="pu-example"><b>Symptom summarizer</b> — instruction prompt with strict guardrails converts patient free-text input into structured clinical notes for doctors</div>
+        <div class="pu-example"><b>Discharge summary writer</b> — step-by-step prompt generates patient discharge instructions from doctor's clinical notes in patient-friendly language</div>
+        <div class="pu-example"><b>Drug interaction checker</b> — contextual prompt cross-references a patient's medication list against a knowledge base to flag known interactions</div>
+      </div>
+    </div>
+
+    <div class="pu-card pu-c8 reveal reveal-delay-1">
+      <div class="pu-icon-row">
+        <div class="pu-icon"><i class="fas fa-headset"></i></div>
+        <div>
+          <h3>Customer Experience &amp; CRM</h3>
+          <div class="pu-domain">// support · ticketing · feedback</div>
+        </div>
+      </div>
+      <div class="pu-desc">CX teams use prompt engineering to auto-categorize support tickets, generate empathetic replies, summarize customer feedback, and route conversations to the right team — dramatically cutting response times and improving satisfaction scores.</div>
+      <div class="pu-techniques">
+        <span class="pu-tech">Few-Shot</span>
+        <span class="pu-tech">Zero-Shot</span>
+        <span class="pu-tech">Contextual</span>
+      </div>
+      <div class="pu-examples">
+        <div class="pu-example"><b>Ticket classifier</b> — few-shot prompt auto-tags incoming support tickets as Billing / Technical / Delivery / General with 90%+ accuracy</div>
+        <div class="pu-example"><b>Reply drafts</b> — contextual prompt injects the customer's history and ticket details to generate a personalized, empathetic response draft</div>
+        <div class="pu-example"><b>CSAT analyzer</b> — zero-shot prompt classifies hundreds of customer satisfaction survey comments into actionable themes for the product team</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+<div class="sep"></div>
+
+<!-- ══ SECTION 8: GOLDEN TEMPLATE ══ -->
+<section id="golden" style="background:var(--bg);">
+  <div class="section-header reveal" style="text-align:center; align-items:center; display:flex; flex-direction:column;">
+    <div class="section-tag"><i class="fas fa-trophy"></i> Bonus Section</div>
+    <h2 class="section-title">The Golden Prompt Template</h2>
+    <p class="section-sub" style="text-align:center">Use this professional, reusable template for any complex task. Fill in each field and instantly create a high-quality prompt that covers all the essentials.</p>
+  </div>
+
+  <div class="golden-wrap reveal">
+    <div class="golden-header">
+      <div class="golden-title"><i class="fas fa-trophy" style="color:#fbbf24"></i> golden-prompt-template.txt</div>
+      <button class="copy-btn" onclick="copyGoldenTemplate()"><i class="fas fa-copy"></i> Copy Template</button>
+    </div>
+    <div class="golden-body" id="golden-content">
+      <div class="template-row">
+        <div class="template-key">ROLE</div>
+        <div class="template-val">Act as a <em>[job title / expert persona]</em>. You are highly experienced in <em>[domain / field]</em> and always provide practical, actionable advice.</div>
+      </div>
+      <div class="template-row">
+        <div class="template-key">TASK</div>
+        <div class="template-val">Your task is to <em>[clearly describe what needs to be done]</em>. Be thorough and address all aspects of the request.</div>
+      </div>
+      <div class="template-row">
+        <div class="template-key">CONTEXT</div>
+        <div class="template-val">Here is the relevant background information: <em>[user's situation, data, or document content]</em>. My audience is <em>[target reader]</em>. The purpose is <em>[why this is needed]</em>.</div>
+      </div>
+      <div class="template-row">
+        <div class="template-key">INSTRUCTIONS</div>
+        <div class="template-val">Follow these specific guidelines: <em>[list of do's and don'ts, tone requirements, length limits, specific requirements]</em>. Ensure each point is covered sequentially.</div>
+      </div>
+      <div class="template-row">
+        <div class="template-key">OUTPUT FORMAT</div>
+        <div class="template-val">Respond in the following format: <em>[numbered list / table / JSON / markdown / plain text / specific template]</em>. Keep the response under <em>[word/character limit]</em>.</div>
+      </div>
+      <div class="template-row">
+        <div class="template-key">CONSTRAINTS</div>
+        <div class="template-val">Important constraints to respect: <em>[language restrictions, what NOT to include, assumptions to avoid, safety or ethical boundaries]</em>.</div>
+      </div>
+    </div>
+    <div style="padding:0 32px 28px; display:flex; align-items:center; gap:20px; flex-wrap:wrap;">
+      <button class="copy-template-btn" onclick="copyGoldenTemplate()">
+        <i class="fas fa-copy"></i> Copy Full Template
+      </button>
+      <span style="font-size:13px; color:var(--text-muted); font-family:var(--font-mono)">// Paste into any AI tool and fill in the fields</span>
+    </div>
+  </div>
+</section>
+<div class="sep"></div>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-logo">⚡ Prompt Engineering Notes</div>
+  <div class="footer-tag">Designed for GenAI Freshers — Start Simple, Think Big</div>
+  <div style="display:flex;justify-content:center;gap:32px;margin:24px 0;flex-wrap:wrap;">
+    <a href="https://santhoshkumaroff.github.io/PromptEngineering_/#hero" style="color:var(--text-muted);text-decoration:none;font-size:13px;transition:color .2s" onmouseover="this.style.color='var(--neon-cyan)'" onmouseout="this.style.color='var(--text-muted)'">↑ Back to Top</a>
+    <span style="color:var(--text-dim)">·</span>
+    <a href="https://santhoshkumaroff.github.io/PromptEngineering_/#types" style="color:var(--text-muted);text-decoration:none;font-size:13px;transition:color .2s" onmouseover="this.style.color='var(--neon-cyan)'" onmouseout="this.style.color='var(--text-muted)'">8 Techniques</a>
+    <span style="color:var(--text-dim)">·</span>
+    <a href="https://santhoshkumaroff.github.io/PromptEngineering_/#golden" style="color:var(--text-muted);text-decoration:none;font-size:13px;transition:color .2s" onmouseover="this.style.color='var(--neon-cyan)'" onmouseout="this.style.color='var(--text-muted)'">Golden Template</a>
+  </div>
+  <div class="footer-line">Built with <span>♥</span> for aspiring AI engineers &nbsp;·&nbsp; Keep prompting, keep learning</div>
+</footer>
+
+</div><!-- /main -->
+
+<script>
+/* ── PARTICLES ── */
+(function(){
+  const canvas = document.getElementById('particles-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [], mouse = {x:-999,y:-999};
+
+  function resize(){ W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+  window.addEventListener('mousemove', e=>{ mouse.x=e.clientX; mouse.y=e.clientY; });
+
+  const colors = ['#00f5ff','#b44fff','#00ff88','#ff6b35','#ff2d78'];
+  class Particle {
+    constructor(){
+      this.x = Math.random()*W;
+      this.y = Math.random()*H;
+      this.vx = (Math.random()-.5)*.4;
+      this.vy = (Math.random()-.5)*.4;
+      this.r = Math.random()*2+.5;
+      this.color = colors[Math.floor(Math.random()*colors.length)];
+      this.alpha = Math.random()*.4+.1;
+    }
+    update(){
+      this.x += this.vx; this.y += this.vy;
+      if(this.x<0||this.x>W) this.vx*=-1;
+      if(this.y<0||this.y>H) this.vy*=-1;
+    }
+    draw(){
+      ctx.save();
+      ctx.globalAlpha = this.alpha;
+      ctx.beginPath();
+      ctx.arc(this.x,this.y,this.r,0,Math.PI*2);
+      ctx.fillStyle = this.color;
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+  for(let i=0;i<80;i++) particles.push(new Particle());
+
+  function drawLines(){
+    for(let i=0;i<particles.length;i++){
+      for(let j=i+1;j<particles.length;j++){
+        const dx=particles[i].x-particles[j].x, dy=particles[i].y-particles[j].y;
+        const dist=Math.sqrt(dx*dx+dy*dy);
+        if(dist<120){
+          ctx.save();
+          ctx.globalAlpha=(.1*(1-dist/120));
+          ctx.strokeStyle='#00f5ff';
+          ctx.lineWidth=.5;
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x,particles[i].y);
+          ctx.lineTo(particles[j].x,particles[j].y);
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+    }
+  }
+
+  function animate(){
+    ctx.clearRect(0,0,W,H);
+    particles.forEach(p=>{p.update();p.draw();});
+    drawLines();
+    requestAnimationFrame(animate);
+  }
+  animate();
+})();
+
+/* ── SCROLL PROGRESS ── */
+window.addEventListener('scroll',()=>{
+  const doc = document.documentElement;
+  const scrolled = doc.scrollTop/(doc.scrollHeight-doc.clientHeight);
+  document.getElementById('progress').style.width=(scrolled*100)+'%';
+});
+
+/* ── REVEAL ON SCROLL ── */
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+/* ── ACTIVE NAV ── */
+const sections = document.querySelectorAll('section[id], div[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+const navObserver = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      navLinks.forEach(l=>l.classList.remove('active'));
+      const link = document.querySelector(`.nav-link[href="#${e.target.id}"]`);
+      if(link) link.classList.add('active');
+    }
+  });
+},{rootMargin:'-30% 0px -60% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>navObserver.observe(s));
+
+/* ── HAMBURGER ── */
+function toggleNav(){
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
+document.querySelectorAll('.nav-link').forEach(l=>{
+  l.addEventListener('click',()=>{
+    if(window.innerWidth<=960){
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('overlay').classList.remove('show');
+    }
+  });
+});
+
+/* ── COPY CODE BLOCKS ── */
+function copyCode(btn){
+  const content = btn.closest('.code-block').querySelector('.code-content').innerText;
+  navigator.clipboard.writeText(content).then(()=>showToast());
+}
+
+/* ── COPY GOLDEN TEMPLATE ── */
+function copyGoldenTemplate(){
+  const template = `[ROLE] Act as a [job title / expert persona]. You are highly experienced in [domain / field] and always provide practical, actionable advice.
+
+[TASK] Your task is to [clearly describe what needs to be done]. Be thorough and address all aspects of the request.
+
+[CONTEXT] Here is the relevant background information: [user's situation, data, or document content]. My audience is [target reader]. The purpose is [why this is needed].
+
+[INSTRUCTIONS] Follow these specific guidelines: [list of do's and don'ts, tone requirements, length limits, specific requirements]. Ensure each point is covered sequentially.
+
+[OUTPUT FORMAT] Respond in the following format: [numbered list / table / JSON / markdown / plain text / specific template]. Keep the response under [word/character limit].
+
+[CONSTRAINTS] Important constraints to respect: [language restrictions, what NOT to include, assumptions to avoid, safety or ethical boundaries].`;
+  navigator.clipboard.writeText(template).then(()=>showToast());
+}
+
+/* ── SCENARIO ACCORDION ── */
+function toggleScenario(id){
+  const card = document.getElementById(id);
+  card.classList.toggle('open');
+}
+
+/* ── SCENARIO FILTER TABS ── */
+function filterScenario(cat, btn){
+  document.querySelectorAll('.stab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.scenario-card').forEach(card=>{
+    if(cat==='all' || card.dataset.cat===cat){
+      card.style.display='';
+    } else {
+      card.style.display='none';
+    }
+  });
+}
+
+/* ── TOAST ── */
+function showToast(){
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2200);
+}
+</script>
+
+
+<div class="LImageHighlighter" data-image-id="null" style="display: none;"><div class="LImageHighlighter__btn LImageHighlighter__btn--static LImageHighlighter__btn--v6"><div class="LImageHighlighter__gradient"></div><div class="LImageHighlighter__highlight LImageHighlighter__highlight--v6"><div class="LImageHighlighter__tooltip">Highlight an image</div><div class="LImageHighlighter__iconBox LImageHighlighter__iconBox--v6"><div class="LImageHighlighter__icon"></div><div class="LImageHighlighter__color"></div></div><span class="LImageHighlighter__text LImageHighlighter__text--v6">Highlight</span></div><div class="LImageHighlighter__ask"><span class="LImageHighlighter__askText"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4.47833 7.71641L5.63709 10.2169C5.78033 10.5259 6.21971 10.5259 6.36294 10.2168L7.52167 7.71641C7.56149 7.63049 7.63049 7.56148 7.71641 7.52167L10.2168 6.36294C10.5259 6.21971 10.5259 5.78033 10.2169 5.6371L7.71641 4.47833C7.63049 4.43852 7.56149 4.36951 7.52167 4.28359L6.36294 1.78315C6.21971 1.47406 5.78033 1.47406 5.63709 1.78315L4.47833 4.28359C4.43852 4.36951 4.36951 4.43852 4.28359 4.47833L1.78315 5.63709C1.47406 5.78033 1.47406 6.21971 1.78315 6.36294L4.28359 7.52167C4.36951 7.56148 4.43852 7.63049 4.47833 7.71641Z" fill="#0C893B"></path></svg>Ask AI</span></div><div class="LImageHighlighter__optOutBox LImageHighlighter__optOutBox--v6"><div class="LImageHighlighter__tooltip">Turn off</div><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10.0044 10C9.79313 10 9.61458 9.92812 9.46875 9.78438C9.32292 9.64062 9.25 9.4625 9.25 9.25V2.75C9.25 2.5375 9.32145 2.35937 9.46435 2.21562C9.60727 2.07187 9.78435 2 9.9956 2C10.2069 2 10.3854 2.07187 10.5312 2.21562C10.6771 2.35937 10.75 2.5375 10.75 2.75V9.25C10.75 9.4625 10.6785 9.64062 10.5356 9.78438C10.3927 9.92812 10.2156 10 10.0044 10ZM10 17C9.02778 17 8.11713 16.8153 7.26806 16.4458C6.41898 16.0764 5.68009 15.5773 5.0514 14.9486C4.42269 14.3199 3.92361 13.581 3.55417 12.7319C3.18472 11.8829 3 10.9722 3 10C3 9.18647 3.13889 8.39629 3.41667 7.62944C3.69444 6.86259 4.09028 6.16667 4.60417 5.54167C4.74306 5.36111 4.91667 5.26042 5.125 5.23958C5.33333 5.21875 5.51389 5.28472 5.66667 5.4375C5.80556 5.59028 5.88194 5.76736 5.89583 5.96875C5.90972 6.17014 5.86111 6.34722 5.75 6.5C5.3409 7 5.0303 7.54861 4.81819 8.14583C4.60606 8.74306 4.5 9.36111 4.5 10C4.5 11.5321 5.03318 12.8318 6.09954 13.8991C7.16592 14.9664 8.46453 15.5 9.99538 15.5C11.5262 15.5 12.8264 14.9664 13.8958 13.8991C14.9653 12.8318 15.5 11.5321 15.5 10C15.5 9.34722 15.3889 8.72569 15.1667 8.13542C14.9444 7.54514 14.6319 6.99306 14.2292 6.47917C14.1042 6.32639 14.0486 6.14931 14.0625 5.94792C14.0764 5.74653 14.1597 5.56944 14.3125 5.41667C14.4514 5.26389 14.625 5.20139 14.8333 5.22917C15.0417 5.25694 15.2207 5.35667 15.3704 5.52835C15.9013 6.16223 16.3056 6.86111 16.5833 7.625C16.8611 8.38889 17 9.18056 17 10C17 10.9722 16.8153 11.8829 16.4458 12.7319C16.0764 13.581 15.5773 14.3199 14.9486 14.9486C14.3199 15.5773 13.581 16.0764 12.7319 16.4458C11.8829 16.8153 10.9722 17 10 17Z" fill="#8a8a8d"></path></svg></div></div><div class="L-ImageTooltip"><div class="L-ImageTooltip__main"><div class="L-ImageTooltip__gradient"></div><div class="L-ImageTooltip__wrapper"><button class="L-ImageTooltip__delete"><svg width="18" height="17" viewBox="0 0 18 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16.3499 3.86991H12.3599C12.1299 2.19991 10.7099 0.909912 8.98989 0.909912C7.26989 0.909912 5.84989 2.20991 5.61989 3.86991H1.63989C1.22989 3.86991 0.889893 4.20991 0.889893 4.61991C0.889893 5.02991 1.22989 5.36991 1.63989 5.36991H2.23989V14.6899C2.23989 15.9399 3.24989 16.9499 4.50989 16.9499H13.5099C14.7599 16.9499 15.7799 15.9399 15.7799 14.6899V5.36991H16.3699C16.7799 5.36991 17.1199 5.02991 17.1199 4.61991C17.1199 4.20991 16.7699 3.86991 16.3499 3.86991ZM14.2599 14.6899C14.2599 15.1099 13.9199 15.4499 13.4899 15.4499H4.48989C4.06989 15.4499 3.71989 15.1099 3.71989 14.6899V5.40991H14.2499V14.6899H14.2599ZM8.98989 2.41991C9.88989 2.41991 10.6399 3.03991 10.8499 3.87991H7.12989C7.33989 3.03991 8.08989 2.41991 8.98989 2.41991Z" fill="#50555C"></path><path d="M5.59985 14.2898C6.00985 14.2898 6.34985 13.9498 6.34985 13.5398V7.32983C6.34985 6.91983 6.00985 6.57983 5.59985 6.57983C5.18985 6.57983 4.84985 6.91983 4.84985 7.32983V13.5398C4.84985 13.9498 5.18985 14.2898 5.59985 14.2898Z" fill="#50555C"></path><path d="M8.98999 14.2898C9.39999 14.2898 9.73999 13.9498 9.73999 13.5398V7.32983C9.73999 6.91983 9.39999 6.57983 8.98999 6.57983C8.57999 6.57983 8.23999 6.91983 8.23999 7.32983V13.5398C8.23999 13.9498 8.57999 14.2898 8.98999 14.2898Z" fill="#50555C"></path><path d="M12.3999 14.2898C12.8099 14.2898 13.1499 13.9498 13.1499 13.5398V7.32983C13.1499 6.91983 12.8099 6.57983 12.3999 6.57983C11.9899 6.57983 11.6499 6.91983 11.6499 7.32983V13.5398C11.6499 13.9498 11.9799 14.2898 12.3999 14.2898Z" fill="#50555C"></path></svg><div data-role="L-delete" class="L-ImageTooltip__description">Delete</div></button><div class="L-ImageTooltip__color"><button class="L-ImageTooltip__colorBtn"><div class="L-ImageTooltip__colorParts"><div class="L-ImageTooltip__colorPartItem L-First"></div></div><div class="L-ImageTooltip__colorArrow"></div></button><div class="L-ImageTooltip__colorDropdown L-Hidden"><button class="L-ImageTooltip__colorSelect" data-slot-id="0"><div class="L-ImageTooltip__colorSelectIcon L-Yellow"></div><div class="L-ImageTooltip__colorSelectText L-Yellow">Important</div></button><button class="L-ImageTooltip__colorSelect" data-slot-id="1"><div class="L-ImageTooltip__colorSelectIcon L-Mint"></div><div class="L-ImageTooltip__colorSelectText L-Mint">Important</div></button><button class="L-ImageTooltip__colorSelect" data-slot-id="2"><div class="L-ImageTooltip__colorSelectIcon L-Orange"></div><div class="L-ImageTooltip__colorSelectText L-Orange">Important</div></button><button class="L-ImageTooltip__colorSelect" data-slot-id="3"><div class="L-ImageTooltip__colorSelectIcon L-Purple"></div><div class="L-ImageTooltip__colorSelectText L-Purple">Important</div></button><button class="L-ImageTooltip__colorSelect" data-slot-id="4"><div class="L-ImageTooltip__colorSelectIcon L-Blue"></div><div class="L-ImageTooltip__colorSelectText L-Blue">Important</div></button><button class="L-ImageTooltip__colorSelect" data-slot-id="5"><div class="L-ImageTooltip__colorSelectIcon L-Pink"></div><div class="L-ImageTooltip__colorSelectText L-Pink">Important</div></button></div><div data-role="L-color" class="L-ImageTooltip__description">Change a color</div></div><button class="L-ImageTooltip__thread"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.8099 2.01001C13.6399 2.01001 14.3099 2.68001 14.3099 3.51001V9.38001C14.3099 10.21 13.6399 10.88 12.8099 10.88H10.8999C10.3999 10.88 9.92994 11.13 9.64994 11.55L7.99994 14.04L6.34994 11.56C6.06994 11.14 5.59994 10.89 5.09994 10.89H3.18994C2.35994 10.89 1.68994 10.22 1.68994 9.39001V3.51001C1.68994 2.68001 2.35994 2.01001 3.18994 2.01001H12.8099ZM12.8099 0.51001H3.18994C1.52994 0.51001 0.189941 1.85001 0.189941 3.51001V9.38001C0.189941 11.04 1.52994 12.38 3.18994 12.38H5.09994L7.03994 15.29C7.26994 15.63 7.63994 15.81 8.00994 15.81C8.37994 15.81 8.74994 15.64 8.97994 15.29L10.9199 12.38H12.8299C14.4899 12.38 15.8299 11.04 15.8299 9.38001V3.51001C15.8099 1.85001 14.4699 0.51001 12.8099 0.51001Z" fill="#50555C"></path><path d="M4.86995 5.52002C4.35995 5.52002 3.94995 5.93002 3.94995 6.44002C3.94995 6.95002 4.35995 7.36002 4.86995 7.36002C5.37995 7.36002 5.78995 6.95002 5.78995 6.44002C5.78995 5.93002 5.37995 5.52002 4.86995 5.52002Z" fill="#50555C"></path><path d="M7.99983 5.52002C7.48983 5.52002 7.07983 5.93002 7.07983 6.44002C7.07983 6.95002 7.48983 7.36002 7.99983 7.36002C8.50983 7.36002 8.91983 6.95002 8.91983 6.44002C8.91983 5.93002 8.50983 5.52002 7.99983 5.52002Z" fill="#50555C"></path><path d="M11.12 5.52002C10.61 5.52002 10.2 5.93002 10.2 6.44002C10.2 6.95002 10.61 7.36002 11.12 7.36002C11.63 7.36002 12.04 6.95002 12.04 6.44002C12.04 5.93002 11.63 5.52002 11.12 5.52002Z" fill="#50555C"></path></svg><div data-role="L-thread" class="L-ImageTooltip__description">Write a memo</div></button><a href="https://app.liner.com/my-highlights" target="_blank" class="L-ImageTooltip__home"><div class="L-ImageTooltip__home--img"></div><div class="L-ImageTooltip__home--redDot"></div><div data-role="L-home" class="L-ImageTooltip__description">Go to Liner</div></a></div><div class="L-ImageTooltip__divider"></div><div class="LImageHighlighter__ask LImageHighlighter__ask--highlighted"><span class="LImageHighlighter__askText"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4.47833 7.71641L5.63709 10.2169C5.78033 10.5259 6.21971 10.5259 6.36294 10.2168L7.52167 7.71641C7.56149 7.63049 7.63049 7.56148 7.71641 7.52167L10.2168 6.36294C10.5259 6.21971 10.5259 5.78033 10.2169 5.6371L7.71641 4.47833C7.63049 4.43852 7.56149 4.36951 7.52167 4.28359L6.36294 1.78315C6.21971 1.47406 5.78033 1.47406 5.63709 1.78315L4.47833 4.28359C4.43852 4.36951 4.36951 4.43852 4.28359 4.47833L1.78315 5.63709C1.47406 5.78033 1.47406 6.21971 1.78315 6.36294L4.28359 7.52167C4.36951 7.56148 4.43852 7.63049 4.47833 7.71641Z" fill="#0C893B"></path></svg>Ask AI</span></div></div></div></div><style type="text/css" class="L-V6">
+      .lytb-highlighter, .lytb-highlighter-optOutBox {
+        display: none !important;
+      }
+
+      .L-TimestampToLeft {
+        left: 0 !important;
+      }
+    </style><div class="liner-scroll-points-container"></div></body><div class="L-MembershipModalContainer"></div>
+          <div class="liner-mini-tooltip liner-disabled liner-page-text-only-tooltip">
+              <div class="liner-page-tooltip-body-point"></div>
+              <div class="liner-page-tooltip-body">
+                  <span>Select text only</span>
+              </div>
+          </div>
+          <div class="liner-mini-tooltip liner-enabled liner-maintain-selection">
+              <span class="liner-color-yellow liner-mini-color-circle liner-save-button" data-slot-id="0" style="background-color: rgb(255, 255, 131);"><div class="liner-color-label">Important</div></span>
+              <span class="liner-color-green liner-mini-color-circle liner-save-button" data-slot-id="1" style="background-color: rgb(166, 255, 233);"><div class="liner-color-label">More important</div></span>
+              <span class="liner-color-orange liner-mini-color-circle liner-save-button" data-slot-id="2" style="background-color: rgb(255, 199, 186);"><div class="liner-color-label">Most Important</div></span>
+              <span class="liner-color-violet liner-mini-color-circle liner-save-button" data-slot-id="3" style="background-color: rgb(217, 195, 255);"><div class="liner-color-label">Key phrase</div></span>
+              <span class="liner-color-blue liner-mini-color-circle liner-save-button" data-slot-id="4" style="background-color: rgb(184, 238, 255);"><div class="liner-color-label">Agree</div></span>
+              <span class="liner-color-pink liner-mini-color-circle liner-save-button" data-slot-id="5" style="background-color: rgb(255, 208, 239);"><div class="liner-color-label">Disagree</div></span>
+          </div>
+          <div class="liner-mini-button">
+            <a class="liner-mb liner-save-button "></a>
+          </div>
+          <div class="L-GlobalModal"></div><div class="L-OptIn"><div></div></div><div class="L-OptOutContainerRoot"></div><div class="L-ToastTurnOff"></div><div class="L-ModalRoot"></div><div class="L-PreCheckout"></div><div class="L-TrialPayFail"></div><div class="L-Toast"></div><div class="liner-noaio-root"><div id="liner-noaio-shadow-root" style="font-family: system-ui;"><template shadowrootmode="open"></template></div></div><div class="liner-aio-followups-root"><div id="liner-aio-followups-shadow-root" style="font-family: system-ui;"><template shadowrootmode="open"></template></div></div><div class="liner-commerce-root"><div id="liner-commerce-shadow-root" style="font-family: system-ui;"><template shadowrootmode="open"></template></div></div><div class="liner-shortform-root"><div id="liner-shortform-shadow-root" style="font-family: system-ui;"><template shadowrootmode="open"></template></div></div><div class="L-ImagePromptBox"></div><div class="liner-ytb-summary-root"><div id="liner-ytb-summary-shadow-root" style="font-family: system-ui;"><template shadowrootmode="open"><div style="display: contents;"></div></template></div></div></html>

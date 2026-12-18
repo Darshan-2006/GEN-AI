@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PySpiders | Premier Python, Data Science & AI Training Institute</title>
+  <meta name="description" content="PySpiders - World's leading Python Full Stack, Data Science, AI/ML training institute with 100% placement assistance. Part of QSpiders group." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --primary: #f97316;
+      --primary-dark: #ea580c;
+      --primary-light: #fb923c;
+      --secondary: #0f172a;
+      --dark: #0b1120;
+      --gray: #64748b;
+      --light: #f8fafc;
+      --white: #ffffff;
+      --success: #10b981;
+      --gradient: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+      --shadow: 0 10px 40px rgba(0,0,0,0.08);
+      --radius: 16px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--secondary);
+      background: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ========== NAVBAR ========== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+      transition: all 0.3s ease;
+    }
+
+    .navbar.scrolled {
+      box-shadow: 0 4px 30px rgba(0,0,0,0.1);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: var(--secondary);
+    }
+
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      background: var(--gradient);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.3rem;
+    }
+
+    .logo span { color: var(--primary); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      padding: 8px 16px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--secondary);
+      border-radius: 8px;
+      transition: all 0.25s ease;
+      position: relative;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--primary);
+      background: rgba(249, 115, 22, 0.08);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+      background: var(--gradient);
+      color: white;
+      box-shadow: 0 8px 20px rgba(249, 115, 22, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(249, 115, 22, 0.45);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-white {
+      background: white;
+      color: var(--primary);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+
+    .btn-white:hover {
+      transform: translateY(-2px);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    .hamburger span {
+      width: 26px;
+      height: 3px;
+      background: var(--secondary);
+      border-radius: 3px;
+      transition: all 0.3s ease;
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      padding: 140px 0 100px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(249,115,22,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -10%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(249,115,22,0.1) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 60px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(249,115,22,0.15);
+      border: 1px solid rgba(249,115,22,0.3);
+      color: var(--primary-light);
+      padding: 8px 18px;
+      border-radius: 50px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: 3.4rem;
+      margin-bottom: 20px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero h1 span {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: #94a3b8;
+      margin-bottom: 36px;
+      max-width: 540px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+    }
+
+    .hero-stat h3 {
+      font-size: 1.8rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .hero-stat p {
+      font-size: 0.875rem;
+      color: #64748b;
+      margin: 0;
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      padding: 32px;
+      backdrop-filter: blur(10px);
+    }
+
+    .code-window {
+      background: #0f172a;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+
+    .code-header {
+      background: #1e293b;
+      padding: 12px 16px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .code-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .code-dot.red { background: #ef4444; }
+    .code-dot.yellow { background: #eab308; }
+    .code-dot.green { background: #22c55e; }
+
+    .code-body {
+      padding: 20px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: #e2e8f0;
+    }
+
+    .code-body .keyword { color: #c084fc; }
+    .code-body .string { color: #86efac; }
+    .code-body .comment { color: #64748b; }
+    .code-body .func { color: #60a5fa; }
+
+    /* ========== SECTIONS ========== */
+    section {
+      padding: 100px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 60px;
+    }
+
+    .section-header .label {
+      display: inline-block;
+      background: rgba(249,115,22,0.1);
+      color: var(--primary);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .section-header h2 {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+      color: var(--secondary);
+    }
+
+    .section-header p {
+      color: var(--gray);
+      font-size: 1.05rem;
+    }
+
+    /* ========== ABOUT ========== */
+    #about {
+      background: var(--light);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-content h2 {
+      font-size: 2.3rem;
+      margin-bottom: 20px;
+    }
+
+    .about-content p {
+      color: var(--gray);
+      margin-bottom: 20px;
+      font-size: 1.05rem;
+    }
+
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 32px;
+    }
+
+    .feature-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(249,115,22,0.1);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .feature-item h4 {
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .feature-item p {
+      font-size: 0.875rem;
+      color: var(--gray);
+      margin: 0;
+    }
+
+    .about-image {
+      position: relative;
+    }
+
+    .about-img-card {
+      background: white;
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .about-img-card .big-number {
+      font-size: 4rem;
+      font-weight: 800;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .about-img-card p {
+      color: var(--gray);
+      margin-top: 8px;
+    }
+
+    .floating-badge {
+      position: absolute;
+      background: white;
+      padding: 16px 24px;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .floating-badge.top {
+      top: -20px;
+      right: -20px;
+    }
+
+    .floating-badge.bottom {
+      bottom: -20px;
+      left: -20px;
+    }
+
+    .floating-badge i {
+      width: 40px;
+      height: 40px;
+      background: rgba(249,115,22,0.1);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+    }
+
+    .floating-badge strong {
+      display: block;
+      font-size: 1.1rem;
+    }
+
+    .floating-badge span {
+      font-size: 0.8rem;
+      color: var(--gray);
+    }
+
+    /* ========== COURSES ========== */
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .course-card {
+      background: white;
+      border-radius: var(--radius);
+      border: 1px solid #e2e8f0;
+      overflow: hidden;
+      transition: all 0.35s ease;
+      cursor: pointer;
+    }
+
+    .course-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+      border-color: var(--primary-light);
+    }
+
+    .course-img {
+      height: 160px;
+      background: var(--gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      color: white;
+      position: relative;
+    }
+
+    .course-img.ds { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
+    .course-img.ai { background: linear-gradient(135deg, #06b6d4, #0891b2); }
+    .course-img.fs { background: linear-gradient(135deg, #f97316, #ea580c); }
+    .course-img.dj { background: linear-gradient(135deg, #10b981, #059669); }
+    .course-img.ml { background: linear-gradient(135deg, #ec4899, #db2777); }
+    .course-img.auto { background: linear-gradient(135deg, #6366f1, #4f46e5); }
+
+    .course-body {
+      padding: 28px;
+    }
+
+    .course-body .tag {
+      display: inline-block;
+      background: rgba(249,115,22,0.1);
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 50px;
+      margin-bottom: 12px;
+    }
+
+    .course-body h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+
+    .course-body p {
+      color: var(--gray);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+
+    .course-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .course-meta span {
+      font-size: 0.85rem;
+      color: var(--gray);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .course-meta .price {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1.1rem;
+    }
+
+    /* ========== PLACEMENTS ========== */
+    #placements {
+      background: var(--secondary);
+      color: white;
+    }
+
+    #placements .section-header .label {
+      background: rgba(249,115,22,0.2);
+    }
+
+    #placements .section-header h2,
+    #placements .section-header p {
+      color: white;
+    }
+
+    #placements .section-header p {
+      color: #94a3b8;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-bottom: 60px;
+    }
+
+    .stat-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      padding: 32px 24px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .stat-card:hover {
+      background: rgba(249,115,22,0.1);
+      border-color: rgba(249,115,22,0.3);
+      transform: translateY(-4px);
+    }
+
+    .stat-card h3 {
+      font-size: 2.5rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .stat-card p {
+      color: #94a3b8;
+      font-size: 0.95rem;
+    }
+
+    .companies-section h3 {
+      text-align: center;
+      margin-bottom: 32px;
+      font-size: 1.4rem;
+    }
+
+    .companies-marquee {
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    }
+
+    .companies-track {
+      display: flex;
+      gap: 40px;
+      animation: marquee 30s linear infinite;
+      width: max-content;
+    }
+
+    .company-logo {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 16px 32px;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #e2e8f0;
+      white-space: nowrap;
+      min-width: 160px;
+      text-align: center;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ========== CAREERS ========== */
+    .careers-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .career-card {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius);
+      padding: 32px;
+      transition: all 0.3s ease;
+    }
+
+    .career-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 15px 40px rgba(249,115,22,0.1);
+    }
+
+    .career-card .role-tag {
+      display: inline-block;
+      background: rgba(16,185,129,0.1);
+      color: var(--success);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 50px;
+      margin-bottom: 14px;
+    }
+
+    .career-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .career-card p {
+      color: var(--gray);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .career-meta {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .career-meta span {
+      font-size: 0.85rem;
+      color: var(--gray);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ========== CONTACT ========== */
+    #contact {
+      background: var(--light);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 50px;
+    }
+
+    .contact-info h3 {
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+    }
+
+    .contact-info > p {
+      color: var(--gray);
+      margin-bottom: 32px;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .contact-item .icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(249,115,22,0.1);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-item h4 {
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .contact-item p {
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+
+    .contact-form {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 500;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      color: var(--secondary);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: all 0.25s ease;
+      background: var(--light);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: white;
+      box-shadow: 0 0 0 4px rgba(249,115,22,0.1);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .form-success i {
+      font-size: 3.5rem;
+      color: var(--success);
+      margin-bottom: 16px;
+    }
+
+    .form-success h3 {
+      margin-bottom: 8px;
+    }
+
+    .form-success p {
+      color: var(--gray);
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      background: var(--dark);
+      color: #94a3b8;
+      padding: 80px 0 30px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 50px;
+    }
+
+    .footer-brand .logo {
+      color: white;
+      margin-bottom: 20px;
+    }
+
+    .footer-brand p {
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+      max-width: 280px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 12px;
+    }
+
+    .social-links a {
+      width: 40px;
+      height: 40px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #94a3b8;
+      transition: all 0.25s ease;
+    }
+
+    .social-links a:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .footer-col h4 {
+      color: white;
+      font-size: 1.05rem;
+      margin-bottom: 20px;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 12px;
+    }
+
+    .footer-col ul a {
+      font-size: 0.9rem;
+      transition: color 0.25s;
+    }
+
+    .footer-col ul a:hover {
+      color: var(--primary);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.875rem;
+    }
+
+    /* ========== BACK TO TOP ========== */
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 48px;
+      height: 48px;
+      background: var(--gradient);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(249,115,22,0.4);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      z-index: 999;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-4px);
+    }
+
+    /* ========== MOBILE ========== */
+    @media (max-width: 992px) {
+      .hero-content { grid-template-columns: 1fr; gap: 40px; }
+      .hero h1 { font-size: 2.6rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      .courses-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .careers-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .nav-links.active {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        gap: 4px;
+      }
+      .nav-links.active a { width: 100%; padding: 14px 16px; }
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 2rem; }
+      .hero-stats { flex-direction: column; gap: 20px; }
+      .courses-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+      .section-header h2 { font-size: 1.9rem; }
+      .about-features { grid-template-columns: 1fr; }
+    }
+
+    /* Animations */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="logo">
+        <div class="logo-icon"><i class="fab fa-python"></i></div>
+        Py<span>Spiders</span>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#courses">Courses</a>
+        <a href="#placements">Placements</a>
+        <a href="#careers">Careers</a>
+        <a href="#contact">Contact</a>
+        <a href="#contact" class="btn btn-primary" style="margin-left: 8px; padding: 10px 22px;">Book Demo</a>
+      </div>
+
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <div>
+          <div class="hero-badge">
+            <i class="fas fa-bolt"></i> Part of India's #1 Training Group
+          </div>
+          <h1>Master <span>Python</span>, Data Science & AI with Industry Experts</h1>
+          <p>Transform your career with hands-on training, real-time projects, and 100% placement assistance. Join thousands of successful professionals trained at PySpiders.</p>
+          
+          <div class="hero-btns">
+            <a href="#courses" class="btn btn-primary">
+              <i class="fas fa-graduation-cap"></i> Explore Courses
+            </a>
+            <a href="#contact" class="btn btn-white">
+              <i class="fas fa-calendar-check"></i> Book Free Demo
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <h3 class="counter" data-target="380000">0</h3>
+              <p>Students Placed</p>
+            </div>
+            <div class="hero-stat">
+              <h3 class="counter" data-target="2970">0</h3>
+              <p>Hiring Partners</p>
+            </div>
+            <div class="hero-stat">
+              <h3 class="counter" data-target="15">0</h3>
+              <p>Cities Across India</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card">
+            <div class="code-window">
+              <div class="code-header">
+                <div class="code-dot red"></div>
+                <div class="code-dot yellow"></div>
+                <div class="code-dot green"></div>
+              </div>
+              <div class="code-body">
+                <span class="comment"># Your journey starts here</span><br>
+                <span class="keyword">from</span> pyspiders <span class="keyword">import</span> success<br><br>
+                <span class="keyword">def</span> <span class="func">launch_career</span>():<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;skills = [<span class="string">"Python"</span>, <span class="string">"Django"</span>, <span class="string">"AI/ML"</span>]<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;projects = build_portfolio()<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">return</span> get_placed(skills, projects)<br><br>
+                <span class="comment"># Result: Dream Job 🚀</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ABOUT ========== -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-content fade-up">
+          <div class="label" style="display:inline-block;background:rgba(249,115,22,0.1);color:var(--primary);padding:6px 16px;border-radius:50px;font-size:0.85rem;font-weight:600;margin-bottom:16px;">ABOUT PYSPIDERS</div>
+          <h2>India's Premier Python & Data Science Finishing School</h2>
+          <p>PySpiders is the specialized Python, Data Science, and AI training vertical of the QSpiders group — the world's largest software training organization. Founded with a mission to bridge the gap between academic learning and industry requirements.</p>
+          <p>We transform fresh graduates and career switchers into job-ready professionals through intensive, practical, and placement-oriented training programs.</p>
+
+          <div class="about-features">
+            <div class="feature-item">
+              <div class="feature-icon"><i class="fas fa-laptop-code"></i></div>
+              <div>
+                <h4>Real-Time Projects</h4>
+                <p>Build industry-grade applications</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon"><i class="fas fa-user-tie"></i></div>
+              <div>
+                <h4>Expert Trainers</h4>
+                <p>Industry professionals as mentors</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon"><i class="fas fa-briefcase"></i></div>
+              <div>
+                <h4>100% Placement Support</h4>
+                <p>Until you land your dream job</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon"><i class="fas fa-comments"></i></div>
+              <div>
+                <h4>Mock Interviews</h4>
+                <p>Weekly practice with feedback</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-image fade-up">
+          <div class="about-img-card">
+            <div class="big-number">#1</div>
+            <p style="font-size:1.1rem;font-weight:600;color:var(--secondary);">Largest Software Training<br>Organization in the World</p>
+            <p style="margin-top:16px;">Sister brand of QSpiders & JSpiders<br>Training 17,000+ students every month</p>
+          </div>
+          <div class="floating-badge top">
+            <i class="fas fa-trophy"></i>
+            <div>
+              <strong>3.8L+</strong>
+              <span>Students Placed</span>
+            </div>
+          </div>
+          <div class="floating-badge bottom">
+            <i class="fas fa-building"></i>
+            <div>
+              <strong>2970+</strong>
+              <span>Hiring Companies</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== COURSES ========== -->
+  <section id="courses">
+    <div class="container">
+      <div class="section-header fade-up">
+        <div class="label">Our Programs</div>
+        <h2>Industry-Ready Courses</h2>
+        <p>Choose from carefully crafted programs designed by industry experts to make you job-ready in the shortest time.</p>
+      </div>
+
+      <div class="courses-grid">
+        <div class="course-card fade-up">
+          <div class="course-img fs"><i class="fab fa-python"></i></div>
+          <div class="course-body">
+            <span class="tag">Most Popular</span>
+            <h3>Python Full Stack Development</h3>
+            <p>Master Python, Django, REST APIs, SQL, HTML/CSS, JavaScript and deploy real-world applications.</p>
+            <div class="course-meta">
+              <span><i class="far fa-clock"></i> 4-5 Months</span>
+              <span class="price">Enroll Now</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-card fade-up">
+          <div class="course-img ds"><i class="fas fa-chart-line"></i></div>
+          <div class="course-body">
+            <span class="tag">High Demand</span>
+            <h3>Data Science & Analytics</h3>
+            <p>Python, NumPy, Pandas, Matplotlib, Power BI, SQL, Statistics and end-to-end data projects.</p>
+            <div class="course-meta">
+              <span><i class="far fa-clock"></i> 4-5 Months</span>
+              <span class="price">Enroll Now</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-card fade-up">
+          <div class="course-img ai"><i class="fas fa-robot"></i></div>
+          <div class="course-body">
+            <span class="tag">Future Ready</span>
+            <h3>AI & Machine Learning</h3>
+            <p>Supervised/Unsupervised ML, Deep Learning, NLP, Computer Vision with TensorFlow & Scikit-learn.</p>
+            <div class="course-meta">
+              <span><i class="far fa-clock"></i> 5-6 Months</span>
+              <span class="price">Enroll Now</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-card fade-up">
+          <div class="course-img dj"><i class="fas fa-server"></i></div>
+          <div class="course-body">
+            <span class="tag">Backend Focus</span>
+            <h3>Django & REST Framework</h3>
+            <p>Build scalable web applications and APIs using Django, DRF, JWT authentication and deployment.</p>
+            <div class="course-meta">
+              <span><i class="far fa-clock"></i> 2-3 Months</span>
+              <span class="price">Enroll Now</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-card fade-up">
+          <div class="course-img ml"><i class="fas fa-brain"></i></div>
+          <div class="course-body">
+            <span class="tag">Advanced</span>
+            <h3>Generative AI & LLMs</h3>
+            <p>Prompt engineering, LangChain, RAG systems, fine-tuning and building AI-powered applications.</p>
+            <div class="course-meta">
+              <span><i class="far fa-clock"></i> 2-3 Months</span>
+              <span class="price">Enroll Now</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-card fade-up">
+          <div class="course-img auto"><i class="fas fa-vial"></i></div>
+          <div class="course-body">
+            <span class="tag">Testing Track</span>
+            <h3>Python Automation Testing</h3>
+            <p>Selenium with Python, API testing, Pytest framework, CI/CD integration and real-time frameworks.</p>
+            <div class="course-meta">
+              <span><i class="far fa-clock"></i> 3-4 Months</span>
+              <span class="price">Enroll Now</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PLACEMENTS ========== -->
+  <section id="placements">
+    <div class="container">
+      <div class="section-header fade-up">
+        <div class="label">Success Stories</div>
+        <h2>Our Placement Track Record</h2>
+        <p>Numbers that speak for themselves. We don't just train — we place.</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card fade-up">
+          <h3 class="counter" data-target="380000">0</h3>
+          <p>Students Placed Globally</p>
+        </div>
+        <div class="stat-card fade-up">
+          <h3 class="counter" data-target="4870">0</h3>
+          <p>Multinational Companies</p>
+        </div>
+        <div class="stat-card fade-up">
+          <h3 class="counter" data-target="20">0</h3>
+          <p>Companies Interview Daily</p>
+        </div>
+        <div class="stat-card fade-up">
+          <h3 class="counter" data-target="3800">0</h3>
+          <p>Students Placed Monthly</p>
+        </div>
+      </div>
+
+      <div class="companies-section fade-up">
+        <h3>Trusted by Leading Companies</h3>
+        <div class="companies-marquee">
+          <div class="companies-track">
+            <div class="company-logo">Cognizant</div>
+            <div class="company-logo">Infosys</div>
+            <div class="company-logo">TCS</div>
+            <div class="company-logo">Wipro</div>
+            <div class="company-logo">Accenture</div>
+            <div class="company-logo">Capgemini</div>
+            <div class="company-logo">EPAM</div>
+            <div class="company-logo">Genpact</div>
+            <div class="company-logo">IBM</div>
+            <div class="company-logo">Deloitte</div>
+            <div class="company-logo">HCL</div>
+            <div class="company-logo">Tech Mahindra</div>
+            <!-- Duplicate for seamless loop -->
+            <div class="company-logo">Cognizant</div>
+            <div class="company-logo">Infosys</div>
+            <div class="company-logo">TCS</div>
+            <div class="company-logo">Wipro</div>
+            <div class="company-logo">Accenture</div>
+            <div class="company-logo">Capgemini</div>
+            <div class="company-logo">EPAM</div>
+            <div class="company-logo">Genpact</div>
+            <div class="company-logo">IBM</div>
+            <div class="company-logo">Deloitte</div>
+            <div class="company-logo">HCL</div>
+            <div class="company-logo">Tech Mahindra</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CAREERS ========== -->
+  <section id="careers">
+    <div class="container">
+      <div class="section-header fade-up">
+        <div class="label">Career Opportunities</div>
+        <h2>Roles Our Students Land</h2>
+        <p>After completing our programs, students step into high-demand roles across top companies.</p>
+      </div>
+
+      <div class="careers-grid">
+        <div class="career-card fade-up">
+          <span class="role-tag">Software Development</span>
+          <h3>Python Developer / Full Stack Developer</h3>
+          <p>Build and maintain scalable web applications using Python, Django/Flask, REST APIs and modern frontend technologies.</p>
+          <div class="career-meta">
+            <span><i class="fas fa-rupee-sign"></i> 3.5 – 8 LPA</span>
+            <span><i class="fas fa-map-marker-alt"></i> Bangalore, Hyderabad, Pune</span>
+            <span><i class="fas fa-briefcase"></i> Fresher Friendly</span>
+          </div>
+          <a href="#contact" class="btn btn-outline" style="padding:10px 22px;font-size:0.9rem;">Enquire Now</a>
+        </div>
+
+        <div class="career-card fade-up">
+          <span class="role-tag">Data & Analytics</span>
+          <h3>Data Analyst / Data Scientist</h3>
+          <p>Analyze complex datasets, build predictive models, create dashboards and drive data-driven business decisions.</p>
+          <div class="career-meta">
+            <span><i class="fas fa-rupee-sign"></i> 4 – 10 LPA</span>
+            <span><i class="fas fa-map-marker-alt"></i> Pan India + Remote</span>
+            <span><i class="fas fa-briefcase"></i> High Demand</span>
+          </div>
+          <a href="#contact" class="btn btn-outline" style="padding:10px 22px;font-size:0.9rem;">Enquire Now</a>
+        </div>
+
+        <div class="career-card fade-up">
+          <span class="role-tag">Artificial Intelligence</span>
+          <h3>ML Engineer / AI Engineer</h3>
+          <p>Design, train and deploy machine learning models, work with LLMs, computer vision and NLP solutions.</p>
+          <div class="career-meta">
+            <span><i class="fas fa-rupee-sign"></i> 5 – 12 LPA</span>
+            <span><i class="fas fa-map-marker-alt"></i> Bangalore, Hyderabad</span>
+            <span><i class="fas fa-briefcase"></i> Growing Field</span>
+          </div>
+          <a href="#contact" class="btn btn-outline" style="padding:10px 22px;font-size:0.9rem;">Enquire Now</a>
+        </div>
+
+        <div class="career-card fade-up">
+          <span class="role-tag">Quality Assurance</span>
+          <h3>Automation Test Engineer</h3>
+          <p>Create robust test automation frameworks using Selenium + Python, API testing and continuous integration pipelines.</p>
+          <div class="career-meta">
+            <span><i class="fas fa-rupee-sign"></i> 3 – 7 LPA</span>
+            <span><i class="fas fa-map-marker-alt"></i> Multiple Locations</span>
+            <span><i class="fas fa-briefcase"></i> Steady Demand</span>
+          </div>
+          <a href="#contact" class="btn btn-outline" style="padding:10px 22px;font-size:0.9rem;">Enquire Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT ========== -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header fade-up">
+        <div class="label">Get In Touch</div>
+        <h2>Start Your Journey Today</h2>
+        <p>Have questions? Want to book a free demo class? Fill the form and our counselors will reach out shortly.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info fade-up">
+          <h3>Contact Information</h3>
+          <p>Reach out to us through any of these channels. We're here to help you take the next step in your career.</p>
+
+          <div class="contact-item">
+            <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <h4>Head Office</h4>
+              <p>Basavanagudi / BTM / Rajajinagar<br>Bengaluru, Karnataka, India</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="icon"><i class="fas fa-phone-alt"></i></div>
+            <div>
+              <h4>Phone</h4>
+              <p>+91 96868 00700<br>+91 89519 66081</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <h4>Email</h4>
+              <p>info@pyspiders.com<br>admissions@pyspiders.com</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="icon"><i class="fas fa-clock"></i></div>
+            <div>
+              <h4>Working Hours</h4>
+              <p>Mon – Sat: 8:00 AM – 8:00 PM<br>Sunday: Closed</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form fade-up">
+          <form id="enquiryForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Full Name *</label>
+                <input type="text" id="name" placeholder="Enter your name" required />
+              </div>
+              <div class="form-group">
+                <label>Phone Number *</label>
+                <input type="tel" id="phone" placeholder="+91 XXXXX XXXXX" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email Address *</label>
+              <input type="email" id="email" placeholder="you@example.com" required />
+            </div>
+            <div class="form-group">
+              <label>Interested Course *</label>
+              <select id="course" required>
+                <option value="">Select a course</option>
+                <option value="python-fullstack">Python Full Stack Development</option>
+                <option value="data-science">Data Science & Analytics</option>
+                <option value="ai-ml">AI & Machine Learning</option>
+                <option value="django">Django & REST Framework</option>
+                <option value="genai">Generative AI & LLMs</option>
+                <option value="automation">Python Automation Testing</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Message (Optional)</label>
+              <textarea id="message" placeholder="Tell us about your background or any questions..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
+              <i class="fas fa-paper-plane"></i> Submit Enquiry
+            </button>
+          </form>
+
+          <div class="form-success" id="formSuccess">
+            <i class="fas fa-check-circle"></i>
+            <h3>Thank You!</h3>
+            <p>Your enquiry has been received. Our counselor will contact you within 24 hours.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="logo">
+            <div class="logo-icon"><i class="fab fa-python"></i></div>
+            Py<span>Spiders</span>
+          </a>
+          <p>India's premier Python, Data Science & AI training institute. Part of the QSpiders group — the world's largest software training organization.</p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#courses">Courses</a></li>
+            <li><a href="#placements">Placements</a></li>
+            <li><a href="#careers">Careers</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Courses</h4>
+          <ul>
+            <li><a href="#courses">Python Full Stack</a></li>
+            <li><a href="#courses">Data Science</a></li>
+            <li><a href="#courses">AI & Machine Learning</a></li>
+            <li><a href="#courses">Django Framework</a></li>
+            <li><a href="#courses">Generative AI</a></li>
+            <li><a href="#courses">Automation Testing</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Sister Brands</h4>
+          <ul>
+            <li><a href="https://www.qspiders.com" target="_blank">QSpiders (Testing)</a></li>
+            <li><a href="https://www.jspiders.com" target="_blank">JSpiders (Java)</a></li>
+            <li><a href="#home">PySpiders (Python)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 PySpiders. All rights reserved. Part of QSpiders Group.</p>
+        <p>Designed for educational purposes</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></button>
+
+  <script>
+    // ========== NAVBAR SCROLL ==========
+    const navbar = document.getElementById('navbar');
+    const backToTop = document.getElementById('backToTop');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+
+      if (window.scrollY > 400) {
+        backToTop.classList.add('visible');
+      } else {
+        backToTop.classList.remove('visible');
+      }
+    });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // ========== MOBILE MENU ==========
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    // Close mobile menu on link click
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
+    });
+
+    // ========== ACTIVE NAV LINK ==========
+    const sections = document.querySelectorAll('section[id]');
+    const navItems = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 100;
+        if (window.scrollY >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navItems.forEach(item => {
+        item.classList.remove('active');
+        if (item.getAttribute('href') === `#${current}`) {
+          item.classList.add('active');
+        }
+      });
+    });
+
+    // ========== COUNTER ANIMATION ==========
+    const counters = document.querySelectorAll('.counter');
+    let counted = false;
+
+    function animateCounters() {
+      if (counted) return;
+      const trigger = document.getElementById('placements') || document.querySelector('.hero-stats');
+      const rect = trigger.getBoundingClientRect();
+      
+      if (rect.top < window.innerHeight && rect.bottom > 0) {
+        counted = true;
+        counters.forEach(counter => {
+          const target = +counter.getAttribute('data-target');
+          const duration = 2000;
+          const step = target / (duration / 16);
+          let current = 0;
+
+          const update = () => {
+            current += step;
+            if (current < target) {
+              counter.textContent = Math.floor(current).toLocaleString() + (target >= 1000 ? '+' : '');
+              requestAnimationFrame(update);
+            } else {
+              counter.textContent = target.toLocaleString() + (target >= 1000 ? '+' : '');
+            }
+          };
+          update();
+        });
+      }
+    }
+
+    window.addEventListener('scroll', animateCounters);
+    // Also trigger on load for hero counters
+    setTimeout(animateCounters, 500);
+
+    // ========== SCROLL REVEAL ==========
+    const fadeElements = document.querySelectorAll('.fade-up');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    fadeElements.forEach(el => observer.observe(el));
+
+    // ========== FORM HANDLING ==========
+    const form = document.getElementById('enquiryForm');
+    const formSuccess = document.getElementById('formSuccess');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const course = document.getElementById('course').value;
+
+      if (!name || !phone || !email || !course) {
+        alert('Please fill all required fields.');
+        return;
+      }
+
+      // Simple phone validation
+      if (phone.replace(/\D/g, '').length < 10) {
+        alert('Please enter a valid phone number.');
+        return;
+      }
+
+      // Show success
+      form.style.display = 'none';
+      formSuccess.style.display = 'block';
+
+      // Reset after 5 seconds (for demo)
+      setTimeout(() => {
+        form.reset();
+        form.style.display = 'block';
+        formSuccess.style.display = 'none';
+      }, 6000);
+    });
+
+    // ========== SMOOTH SCROLL FOR ALL ANCHORS ==========
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>

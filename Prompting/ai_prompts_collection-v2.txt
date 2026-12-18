@@ -1,0 +1,66 @@
+================================================================================
+AI PROMPTS COLLECTION (IMAGE GENERATION & WEB DEVELOPMENT)
+================================================================================
+
+--------------------------------------------------------------------------------
+SCENARIO 1: Avengers vs. Team Dr. Doom Cricket Match (Copyright-Safe)
+--------------------------------------------------------------------------------
+Context:
+A realistic international cricket match setup between Team Avengers (batting) 
+and Team Dr. Doom (bowling & fielding), featuring authentic cricket gear over 
+character costumes without triggering copyright or public-figure filters.
+
+Prompt:
+A photorealistic, high-angle broadcast camera shot of a massive professional cricket stadium during a sunny day match. The pitch, white boundary lines, wooden stumps with bails, and green outfield are 100% authentic to real-world international cricket. 
+
+On the batting side, a muscular blonde Norse god of thunder in silver scale armor and a flowing crimson cape stands at the striker's crease, wearing white cricket batting pads, batting gloves, and holding a wooden cricket bat in a professional batting stance. At the non-striker's end, a dark-haired trickster warrior in emerald green and gold armor with a golden two-horned helmet wears white cricket pads and gloves, holding a bat and ready to run. 
+
+On the bowling side, a heavily armored sorcerer villain wearing a silver metal iron mask and a dark forest-green hooded cloak is mid-delivery stride at the bowling crease, bowling a red leather cricket ball. Behind the striker's stumps, a massive purple-skinned titan warlord in gold battle armor wears bulky wicket-keeping gloves and pads, crouched in an authentic wicket-keeper stance. 
+
+Positioned accurately in realistic cricket fielding positions across the grass outfield (slips, point, cover, mid-off, mid-on, square leg) are distinct supervillains in full costume: a sleek silver killer robot with glowing red eyes, a master of magnetism in a purple and crimson cape and helmet, a sleek black alien symbiote monster with white eyes, a green-armored goblin villain, and a dark goddess of death in black and green armor with antler horns. 
+
+Standing behind the non-striker's stumps is a bald cosmic giant observer wearing a classic white cricket umpire coat and wide-brimmed sun hat over blue cosmic robes, watching the delivery closely. 
+
+Cinematic sports photography, crisp natural sunlight, shallow depth of field with a packed stadium crowd blurred in the background, ultra-detailed textures on costumes and cricket gear, 8k resolution, sharp focus.
+
+
+--------------------------------------------------------------------------------
+SCENARIO 2: Outdoor Classroom — Tom Explaining RAG Architecture to Jerry
+--------------------------------------------------------------------------------
+Context:
+An outdoor animated classroom where a Tom-inspired teacher explains RAG 
+Architecture on a whiteboard, a Jerry-inspired student asks doubts alongside 
+other cartoon classmates, and cartoon characters play basketball nearby.
+
+Prompt:
+A vibrant 3D animated scene in the style of modern theatrical animation, set in a sunny outdoor garden classroom surrounded by lush green trees and wooden desks. 
+
+Standing in front of a large classroom whiteboard is a tall, expressive grey-and-white tuxedo cat wearing glasses and holding a wooden pointer stick, enthusiastically explaining a neat, colorful flowchart diagram of "RAG Architecture" drawn on the board with boxes labeled "User Query", "Vector DB", "Retrieval", and "LLM Response". 
+
+Sitting in the front row at a small wooden desk is a clever, tiny brown mouse raising one hand eagerly with a curious expression to ask a doubt, with an open notebook and pencil in front of him. Sitting at neighboring wooden desks are a few classic cartoon classmates listening attentively: a cheerful yellow canary bird, a clumsy brown bulldog wearing a spiked collar, and a fluffy white duck in a blue sailor shirt. 
+
+In the background beside the outdoor classroom area, on a paved schoolyard basketball court, a group of energetic cartoon animals—including a tall grey rabbit, a black duck, and a small brown beagle—are playing a lively game of basketball, mid-jump near a hoop. 
+
+Warm golden afternoon sunlight filtering through tree leaves, rich colors, expressive character acting, crisp textures, cinematic depth of field, 8k resolution.
+
+
+--------------------------------------------------------------------------------
+SCENARIO 3: Senior Web Developer — Pyspiders Interactive Educational Website
+--------------------------------------------------------------------------------
+Context:
+A single-shot, comprehensive web development prompt to design and build a 
+modern, interactive, and dynamic website for Pyspiders, informed by the 
+ecosystem and data of Pyspiders, Qspiders, and Jspiders.
+
+Prompt:
+Role: act as a senior web developer to build an interactive website for an educational institute called Pyspiders
+
+Task: Analyse the complete website of Pyspiders, Qspiders and Jspiders because we are building a website for them.
+
+Context: build a completely working webpage with proper about, contact and placement pages, home page, course page and career page
+
+Format: it should be interactive and dynamic
+
+Limits: don't just clone the webpage; clone the date if necessary
+
+finish it in one prompt
